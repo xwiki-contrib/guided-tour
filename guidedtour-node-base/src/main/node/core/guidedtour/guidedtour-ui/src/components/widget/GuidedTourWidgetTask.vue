@@ -103,7 +103,14 @@ const guidedTourManager: GuidedTourManager = inject("GuidedTourManager")!;
 
 const { t, isLoading } = useI18nAdapter(inject(RESOLVER)!, {
   prefix: "guidedtour.widget.",
-  keys: ["task.skip", "task.reset", "status.done", "status.skipped"],
+  keys: [
+    "task.skip",
+    "task.reset",
+    "task.dependencies.done",
+    "task.dependencies.remaining",
+    "status.done",
+    "status.skipped",
+  ],
 });
 /**
  * @param key - The key of the label, without the common prefix.
@@ -155,16 +162,16 @@ function getDependencyHint() {
     // This task has no dependencies, so show no hint.
     return "";
   }
+  if (isLoading.value) {
+    return "";
+  }
   let uncompletedDeps: TourTask[] = getRemainingDependentTasks();
   if (uncompletedDeps.length == 0) {
-    // TODO: Add translation strings.
-    return "All dependencies completed";
+    return t("guidedtour.widget.task.dependencies.done");
   } else {
-    // TODO: Add translation strings.
-    return (
-      "Depends on: " +
-      uncompletedDeps.map((task: TourTask) => task.title).join(", ")
-    );
+    return t("guidedtour.widget.task.dependencies.remaining", [
+      uncompletedDeps.map((task: TourTask) => task.title).join(", "),
+    ]);
   }
 }
 
