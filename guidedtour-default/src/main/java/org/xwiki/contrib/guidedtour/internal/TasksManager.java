@@ -20,6 +20,7 @@
 package org.xwiki.contrib.guidedtour.internal;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -259,7 +260,12 @@ public class TasksManager
     {
         BaseObject taskObj = doc.getXObject(TASK_CLASS);
         String title = taskObj.getStringValue(TourProperty.TITLE.getBaseKey());
-        List<?> dependsOn = taskObj.getListValue(TourProperty.DEPENDS_ON.getBaseKey());
+        List<?> dependsOn;
+        try {
+            dependsOn = taskObj.getListValue(TourProperty.DEPENDS_ON.getBaseKey());
+        } catch (Exception e) {
+            dependsOn = Collections.emptyList();
+        }
         int order = taskObj.getIntValue(TourProperty.ORDER.getBaseKey());
         boolean isActive = taskObj.getIntValue(TourProperty.IS_ACTIVE.getBaseKey()) == 1;
         DocumentReference taskDocRef = doc.getDocumentReference();
