@@ -17,34 +17,42 @@
  * Software Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA
  * 02110-1301 USA, or see the FSF site: http://www.fsf.org.
  */
-package org.xwiki.contrib.guidedtour.test.ui;
+package org.xwiki.contrib.guidedtour.internal.configuration;
 
+import java.util.Arrays;
 import java.util.List;
 
 import org.junit.jupiter.api.Test;
-import org.xwiki.contrib.guidedtour.test.po.TourWidget;
-import org.xwiki.test.docker.junit5.TestReference;
-import org.xwiki.test.docker.junit5.UITest;
-import org.xwiki.test.ui.TestUtils;
+import org.mockito.Mock;
+import org.xwiki.model.reference.LocalDocumentReference;
+import org.xwiki.model.reference.WikiReference;
+import org.xwiki.test.junit5.mockito.ComponentTest;
+import org.xwiki.test.junit5.mockito.InjectMockComponents;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-/**
- * Functional tests for the Tour Application.
- *
- * @version $Id$
- */
-@UITest
-class GuidedTourApplicationIT
+@ComponentTest
+class GuidedTourConfigurationSourceTest
 {
-    /**
-     * The displayed tours should not include inactive tours, or tours which the user has no rights to view.
-     */
+    private static final List<String> SPACE = Arrays.asList("GuidedTour", "Code");
+
+    private static final LocalDocumentReference CONFIG_CLASS = new LocalDocumentReference(SPACE, "ConfigurationClass");
+
+    @InjectMockComponents
+    private GuidedTourConfigurationSource guidedTourConfigurationSource;
+
+    @Mock
+    private WikiReference wikiReference;
+
     @Test
-    void tourVisibility(TestUtils testUtils, TestReference testReference)
+    void getClassReference()
     {
-        testUtils.gotoPage(testReference);
-        TourWidget tourWidget = new TourWidget();
-        assertEquals(tourWidget.getTourIds(), List.of("xwiki:GuidedTour.PanelTour"));
+        assertEquals(CONFIG_CLASS, this.guidedTourConfigurationSource.getClassReference());
+    }
+
+    @Test
+    void getCacheId()
+    {
+        assertEquals("guidedtour.configuration.current", this.guidedTourConfigurationSource.getCacheId());
     }
 }

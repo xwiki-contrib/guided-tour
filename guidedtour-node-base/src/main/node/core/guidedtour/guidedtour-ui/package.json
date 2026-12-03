@@ -40,14 +40,14 @@
     "clean": "rimraf dist",
     "dev": "vite",
     "lint": "eslint \"./src/**/*.{ts,tsx,vue,js}\" --max-warnings=0",
-    "test": "vitest --run"
+    "test": "pnpm run typecheck:test && vitest --run",
+    "typecheck:test": "vue-tsc --project tsconfig.test.json"
   },
   "types": "./dist/index.d.ts",
   "dependencies": {
     "@xwiki/contrib-guidedtour-api": "workspace:*",
     "@xwiki/platform-localization-adapter-vue": "catalog:",
     "@xwiki/platform-localization-api": "catalog:",
-    "dompurify": "catalog:",
     "driver.js": "catalog:",
     "eventemitter3": "catalog:",
     "lz-string": "catalog:",

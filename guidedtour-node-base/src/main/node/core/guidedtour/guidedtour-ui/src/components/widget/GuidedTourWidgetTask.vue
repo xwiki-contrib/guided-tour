@@ -38,27 +38,37 @@
     @click="onStartTask"
   >
     <template v-slot:pre-btns>
-      <!-- Icon to denote that a task has uncompleted dependencies. -->
       <i
         v-if="hasRemainingDependentTasks()"
         ref="prebtns"
         class="always-show fa-solid fa-table-cells-row-lock"
+        aria-hidden="true"
       />
-      <i v-else class="fa fa-arrow-right" />
+      <i v-else class="fa fa-arrow-right" aria-hidden="true" />
     </template>
     <template v-slot:item-title>
-      {{ task.title }}
+      <span class="task-title">{{ task.title }}</span>
+      <!-- The space is in the expression, since Vue drops the leading whitespace of the element. -->
+      <span v-if="statusText" class="sr-only">{{ ` ${statusText}` }}</span>
     </template>
     <template v-slot:post-btns>
       <button
         v-if="task.status == TourTaskStatus.TODO"
+        type="button"
         class="post-btn"
+        :aria-label="label('task.skip')"
         @click.stop="onSkipTask"
       >
-        <i class="fa-solid fa-x" />
+        <i class="fa-solid fa-x" aria-hidden="true" />
       </button>
-      <button v-else class="post-btn" @click.stop="onResetTask">
-        <i class="fa fa-rotate-right" />
+      <button
+        v-else
+        type="button"
+        class="post-btn"
+        :aria-label="label('task.reset')"
+        @click.stop="onResetTask"
+      >
+        <i class="fa fa-rotate-right" aria-hidden="true" />
       </button>
     </template>
   </GuidedTourWidgetItem>
@@ -66,10 +76,13 @@
 
 <script setup lang="ts">
 import GuidedTourWidgetItem from "./GuidedTourWidgetItem.vue";
+import { getStatusText } from "./statusText";
+import { RESOLVER } from "../../injectionKeys";
 // @ts-expect-error this is a JavaScript file, it is expected to not have types.
 import { XWiki } from "../../services/xwiki.js";
 import { TourTaskStatus } from "@xwiki/contrib-guidedtour-api";
-import { inject, reactive, ref, toRefs, useTemplateRef } from "vue";
+import { useI18nAdapter } from "@xwiki/platform-localization-adapter-vue";
+import { computed, inject, reactive, ref, toRefs, useTemplateRef } from "vue";
 import type {
   GuidedTourManager,
   TourTask,
@@ -87,6 +100,25 @@ const state = reactive({
 });
 const { isWaitingAsync } = toRefs(state);
 const guidedTourManager: GuidedTourManager = inject("GuidedTourManager")!;
+
+const { t, isLoading } = useI18nAdapter(inject(RESOLVER)!, {
+  prefix: "guidedtour.widget.",
+  keys: ["task.skip", "task.reset", "status.done", "status.skipped"],
+});
+/**
+ * @param key - The key of the label, without the common prefix.
+ * @returns The label of a button acting on the task, or nothing while the translations are loading.
+ */
+function label(key: string) {
+  return isLoading.value
+    ? undefined
+    : t(`guidedtour.widget.${key}`, [task.title]);
+}
+// The status of the task is only shown with styles, so it is also given as text to the assistive technologies.
+const statusText = computed(() =>
+  isLoading.value ? undefined : getStatusText(task.status, t),
+);
+
 async function onResetTask() {
   isWaitingAsync.value = true;
   await guidedTourManager.setTaskStatus(task, TourTaskStatus.TODO);
@@ -144,9 +176,13 @@ function playShakeAnimation(element: HTMLElement | null) {
   }
 }
 
+/**
+ * Skip the task, and stop starting the next tasks of its tour automatically.
+ */
 async function onSkipTask() {
   isWaitingAsync.value = true;
-  await guidedTourManager.setTaskStatus(task, TourTaskStatus.SKIPPED);
+  // Skipping the task also stops starting the next tasks of its tour automatically.
+  await guidedTourManager.skipTask(task);
   isWaitingAsync.value = false;
 }
 
@@ -218,9 +254,10 @@ async function onStartTask() {
   animation: shake 0.65s;
 }
 
-.guidedtour-task.task-DONE :deep(.guidedtour-widget-item-title) {
+.guidedtour-task.task-DONE .task-title {
   text-decoration: line-through;
 }
+
 .guidedtour-task.task-DONE {
   color: var(
     --guidedtour-text-color
