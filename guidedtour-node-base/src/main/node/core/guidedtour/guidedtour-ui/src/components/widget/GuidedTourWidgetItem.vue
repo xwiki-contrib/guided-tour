@@ -37,7 +37,6 @@
     <div
       class="guidedtour-widget-item"
       :id="props.id"
-      :title="props.hint ?? ''"
       :aria-busy="props.waiting!.value"
     >
       <!-- Headings can't be inside buttons, so the heading (if any) wraps the main button instead. -->
@@ -50,21 +49,21 @@
           class="guidedtour-widget-item-main"
           :aria-expanded="props.expanded"
           :aria-controls="props.controls"
-         
-      :title="props.hint ?? ''"
-      @click="props.onClick"
-    
+          :title="props.hint ?? ''"
+          @click="props.onClick"
         >
           <span class="pre-btns" aria-hidden="true">
             <slot name="pre-btns" />
           </span>
           <span class="guidedtour-widget-item-text">
-        <span class="guidedtour-widget-item-title">
+            <span class="guidedtour-widget-item-title">
               <slot name="item-title" />
             </span>
-            <span class="guidedtour-widget-item-hint">{{ props.hint ?? "" }}</span>
-      </span>
-      <slot name="loading-icon">
+            <span class="guidedtour-widget-item-hint">{{
+              props.hint ?? ""
+            }}</span>
+          </span>
+          <slot name="loading-icon">
             <i
               style="--fa-animation-timing: ease-in-out"
               aria-hidden="true"

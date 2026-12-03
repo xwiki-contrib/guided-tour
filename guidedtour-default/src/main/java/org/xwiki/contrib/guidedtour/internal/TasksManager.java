@@ -262,11 +262,14 @@ public class TasksManager
         List<?> dependsOn = taskObj.getListValue(TourProperty.DEPENDS_ON.getBaseKey());
         int order = taskObj.getIntValue(TourProperty.ORDER.getBaseKey());
         boolean isActive = taskObj.getIntValue(TourProperty.IS_ACTIVE.getBaseKey()) == 1;
-        return new TaskDTO(doc.getDocumentReference().getName(), title, order, isActive,
-            dependsOn.stream().map(String::valueOf).map(documentReferenceResolver::resolve).filter(
-                    (DocumentReference dependentTaskDoc) -> dependentTaskDoc.getSpaceReferences()
-                        .equals(doc.getDocumentReference().getSpaceReferences())).map((DocumentReference::getName))
-                .collect(Collectors.toList()));
+        DocumentReference taskDocRef = doc.getDocumentReference();
+        // The dependencies are either task names (when set from the tour sheet or the REST API) or page references
+        // (when set with the page picker), so resolve them relative to the task, and keep only the tasks of its tour.
+        return new TaskDTO(taskDocRef.getName(), title, order, isActive,
+            dependsOn.stream().map(String::valueOf)
+                .map(dependency -> this.documentReferenceResolver.resolve(dependency, taskDocRef))
+                .filter(dependency -> dependency.getSpaceReferences().equals(taskDocRef.getSpaceReferences()))
+                .map(DocumentReference::getName).collect(Collectors.toList()));
     }
 
     private String validateTaskId(TaskDTO taskDTO)

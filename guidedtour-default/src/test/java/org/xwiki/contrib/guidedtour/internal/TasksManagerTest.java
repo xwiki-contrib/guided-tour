@@ -58,6 +58,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.argThat;
 import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -139,6 +140,9 @@ class TasksManagerTest
     private DocumentReference taskReference2;
 
     @Mock
+    private DocumentReference otherTaskReference;
+
+    @Mock
     private BaseObject taskObject1;
 
     @Mock
@@ -182,12 +186,21 @@ class TasksManagerTest
         mockGetAllTasks("%%", List.of(this.taskReference1, this.taskReference2));
 
         when(this.taskObject1.getStringValue("title")).thenReturn(this.taskDTO1.getTitle());
-        when(this.taskObject1.getStringValue("dependsOn")).thenReturn("");
+        when(this.taskObject1.getListValue("dependsOn")).thenReturn(List.of());
         when(this.taskObject1.getIntValue("order")).thenReturn(1);
         when(this.taskObject1.getIntValue("isActive")).thenReturn(1);
 
         when(this.taskObject2.getStringValue("title")).thenReturn(this.taskDTO2.getTitle());
-        when(this.taskObject2.getStringValue("dependsOn")).thenReturn(VALIDATED_TASK_ID1);
+        // Dependencies are resolved relative to the task, and the ones on tasks from another tour are ignored.
+        when(this.taskObject2.getListValue("dependsOn")).thenReturn(
+            List.of(VALIDATED_TASK_ID1, "otherTourSpace.otherTask"));
+        when(this.documentReferenceResolver.resolve(VALIDATED_TASK_ID1, this.taskReference2)).thenReturn(
+            this.taskReference1);
+        when(this.documentReferenceResolver.resolve("otherTourSpace.otherTask", this.taskReference2)).thenReturn(
+            this.otherTaskReference);
+        when(this.taskReference1.getSpaceReferences()).thenReturn(List.of(this.spaceReference));
+        when(this.taskReference2.getSpaceReferences()).thenReturn(List.of(this.spaceReference));
+        when(this.otherTaskReference.getSpaceReferences()).thenReturn(List.of(mock(SpaceReference.class)));
         when(this.taskObject2.getIntValue("order")).thenReturn(2);
         when(this.taskObject2.getIntValue("isActive")).thenReturn(0);
     }
@@ -302,7 +315,7 @@ class TasksManagerTest
         assertEquals(this.taskDTO2.getTitle(), tasks.get(1).getTitle());
         assertEquals(2, tasks.get(1).getOrder());
         assertFalse(tasks.get(1).isActive());
-        assertEquals(VALIDATED_TASK_ID1, tasks.get(1).getDependsOn().getFirst());
+        assertEquals(List.of(VALIDATED_TASK_ID1), tasks.get(1).getDependsOn());
     }
 
     @Test
