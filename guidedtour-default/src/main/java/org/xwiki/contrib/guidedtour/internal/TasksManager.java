@@ -20,8 +20,10 @@
 package org.xwiki.contrib.guidedtour.internal;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 import javax.inject.Inject;
 import javax.inject.Named;
@@ -41,7 +43,6 @@ import org.xwiki.model.reference.EntityReferenceSerializer;
 import org.xwiki.model.validation.EntityNameValidation;
 import org.xwiki.query.QueryException;
 
-import com.google.common.base.Splitter;
 import com.xpn.xwiki.XWiki;
 import com.xpn.xwiki.XWikiContext;
 import com.xpn.xwiki.XWikiException;
@@ -259,12 +260,22 @@ public class TasksManager
     {
         BaseObject taskObj = doc.getXObject(TASK_CLASS);
         String title = taskObj.getStringValue(TourProperty.TITLE.getBaseKey());
-        String dependsOn = taskObj.getStringValue(TourProperty.DEPENDS_ON.getBaseKey());
+        List<?> dependsOn;
+        try {
+            dependsOn = taskObj.getListValue(TourProperty.DEPENDS_ON.getBaseKey());
+        } catch (Exception e) {
+            dependsOn = Collections.emptyList();
+        }
         int order = taskObj.getIntValue(TourProperty.ORDER.getBaseKey());
         boolean isActive = taskObj.getIntValue(TourProperty.IS_ACTIVE.getBaseKey()) == 1;
-
-        return new TaskDTO(doc.getDocumentReference().getName(), title, order, isActive,
-            Splitter.on(',').omitEmptyStrings().splitToList(dependsOn));
+        DocumentReference taskDocRef = doc.getDocumentReference();
+        // The dependencies are either task names (when set from the tour sheet or the REST API) or page references
+        // (when set with the page picker), so resolve them relative to the task, and keep only the tasks of its tour.
+        return new TaskDTO(taskDocRef.getName(), title, order, isActive,
+            dependsOn.stream().map(String::valueOf)
+                .map(dependency -> this.documentReferenceResolver.resolve(dependency, taskDocRef))
+                .filter(dependency -> dependency.getSpaceReferences().equals(taskDocRef.getSpaceReferences()))
+                .map(DocumentReference::getName).collect(Collectors.toList()));
     }
 
     private String validateTaskId(TaskDTO taskDTO)

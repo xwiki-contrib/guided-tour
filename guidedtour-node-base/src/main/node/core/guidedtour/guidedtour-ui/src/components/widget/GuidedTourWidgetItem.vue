@@ -49,13 +49,19 @@
           class="guidedtour-widget-item-main"
           :aria-expanded="props.expanded"
           :aria-controls="props.controls"
+          :title="props.hint ?? ''"
           @click="props.onClick"
         >
           <span class="pre-btns" aria-hidden="true">
             <slot name="pre-btns" />
           </span>
-          <span class="guidedtour-widget-item-title">
-            <slot name="item-title" />
+          <span class="guidedtour-widget-item-text">
+            <span class="guidedtour-widget-item-title">
+              <slot name="item-title" />
+            </span>
+            <span class="guidedtour-widget-item-hint">{{
+              props.hint ?? ""
+            }}</span>
           </span>
           <slot name="loading-icon">
             <i
@@ -83,6 +89,7 @@ const props = defineProps<{
   loading?: boolean;
   waiting?: Ref<boolean>;
   id?: string;
+  hint?: string;
   onClick?: () => void;
   /** Whether the content controlled by the main button is expanded, when it controls some content. */
   expanded?: boolean;
@@ -183,6 +190,21 @@ const props = defineProps<{
 .fa-circle-notch {
   opacity: 1;
   transition: opacity 0.15s ease;
+}
+
+.guidedtour-widget-item-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.guidedtour-widget-item-hint {
+  font-size: x-small;
+  contain: inline-size;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 /* The secondary actions are shown on hover, and when the row has the keyboard focus. */

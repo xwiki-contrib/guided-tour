@@ -23,6 +23,7 @@ import GuidedTourWidgetTask from "../GuidedTourWidgetTask.vue";
 import { flushPromises, mount } from "@vue/test-utils";
 import { TourTaskStatus } from "@xwiki/contrib-guidedtour-api";
 import { describe, expect, it, vi } from "vitest";
+import { Suspense, defineComponent, h } from "vue";
 import type {
   GuidedTourManager,
   TourTask,
@@ -43,28 +44,43 @@ function createTask(status: TourTaskStatus): TourTask {
   return { id: "task1", title: "Task 1", order: 1, status };
 }
 
-function mountTask(
+/**
+ * Mount the task and wait for it to be ready. The component is async (it fetches the tasks it depends on), so it is
+ * mounted in a Suspense, like in the widget.
+ */
+async function mountTask(
   task: TourTask,
   guidedTourManager: GuidedTourManager,
   errorHandler?: (error: unknown) => void,
 ) {
-  return mount(GuidedTourWidgetTask, {
-    props: { task, tourId: "tour1" },
-    global: {
-      provide: { GuidedTourManager: guidedTourManager, ...RESOLVER_PROVIDE },
-      config: { errorHandler },
+  const wrapper = mount(
+    defineComponent({
+      render: () =>
+        h(Suspense, null, {
+          default: () => h(GuidedTourWidgetTask, { task, tourId: "tour1" }),
+        }),
+    }),
+    {
+      global: {
+        provide: { GuidedTourManager: guidedTourManager, ...RESOLVER_PROVIDE },
+        config: { errorHandler },
+      },
     },
-  });
+  );
+  await flushPromises();
+  return wrapper.findComponent(GuidedTourWidgetTask);
 }
+
+type TaskWrapper = Awaited<ReturnType<typeof mountTask>>;
 
 /**
  * Click on the task, which starts it.
  */
-async function clickTask(wrapper: ReturnType<typeof mountTask>) {
+async function clickTask(wrapper: TaskWrapper) {
   await wrapper.find(".guidedtour-widget-item-main").trigger("click");
 }
 
-function isWaiting(wrapper: ReturnType<typeof mountTask>) {
+function isWaiting(wrapper: TaskWrapper) {
   return !wrapper.find(".fa-circle-notch").classes("transparent");
 }
 
@@ -92,7 +108,7 @@ describe("GuidedTourWidgetTask", () => {
   it("skips a task left to do, without starting it", async () => {
     const guidedTourManager = createGuidedTourManager();
     const task = createTask(TourTaskStatus.TODO);
-    const wrapper = mountTask(task, guidedTourManager);
+    const wrapper = await mountTask(task, guidedTourManager);
 
     await wrapper.find(".post-btn").trigger("click");
     await flushPromises();
@@ -105,8 +121,11 @@ describe("GuidedTourWidgetTask", () => {
 
   it.each(Object.values(TourTaskStatus))(
     "shows the status %s of the task",
-    (status) => {
-      const wrapper = mountTask(createTask(status), createGuidedTourManager());
+    async (status) => {
+      const wrapper = await mountTask(
+        createTask(status),
+        createGuidedTourManager(),
+      );
 
       expect(wrapper.classes()).toContain(`task-${status}`);
     },
@@ -115,7 +134,7 @@ describe("GuidedTourWidgetTask", () => {
   it("resets a task that is done", async () => {
     const guidedTourManager = createGuidedTourManager();
     const task = createTask(TourTaskStatus.DONE);
-    const wrapper = mountTask(task, guidedTourManager);
+    const wrapper = await mountTask(task, guidedTourManager);
 
     await wrapper.find(".post-btn").trigger("click");
     await flushPromises();
@@ -135,7 +154,7 @@ describe("GuidedTourWidgetTask", () => {
     async (_description, status, method) => {
       const guidedTourManager = createGuidedTourManager();
       const call = holdCall(guidedTourManager, method);
-      const wrapper = mountTask(createTask(status), guidedTourManager);
+      const wrapper = await mountTask(createTask(status), guidedTourManager);
 
       await wrapper.find(".post-btn").trigger("click");
       expect(isWaiting(wrapper)).toBe(true);
@@ -149,7 +168,7 @@ describe("GuidedTourWidgetTask", () => {
   it("shows a spinner while fetching the steps of the task", async () => {
     const guidedTourManager = createGuidedTourManager();
     const getSteps = holdCall(guidedTourManager, "getSteps");
-    const wrapper = mountTask(
+    const wrapper = await mountTask(
       createTask(TourTaskStatus.TODO),
       guidedTourManager,
     );
@@ -166,7 +185,7 @@ describe("GuidedTourWidgetTask", () => {
   it("starts the task once its steps are fetched", async () => {
     const guidedTourManager = createGuidedTourManager();
     const task = createTask(TourTaskStatus.TODO);
-    const wrapper = mountTask(task, guidedTourManager);
+    const wrapper = await mountTask(task, guidedTourManager);
 
     await clickTask(wrapper);
     await flushPromises();
@@ -182,7 +201,7 @@ describe("GuidedTourWidgetTask", () => {
     const getSteps = holdCall(guidedTourManager, "getSteps");
     // The component doesn't handle the error (the user gets no feedback yet), so let Vue ignore it instead of failing
     // the test run.
-    const wrapper = mountTask(
+    const wrapper = await mountTask(
       createTask(TourTaskStatus.TODO),
       guidedTourManager,
       () => {},
@@ -200,7 +219,10 @@ describe("GuidedTourWidgetTask", () => {
     [TourTaskStatus.TODO, "guidedtour.widget.task.skip [Task 1]"],
     [TourTaskStatus.DONE, "guidedtour.widget.task.reset [Task 1]"],
   ])("names the button acting on a task that is %s", async (status, label) => {
-    const wrapper = mountTask(createTask(status), createGuidedTourManager());
+    const wrapper = await mountTask(
+      createTask(status),
+      createGuidedTourManager(),
+    );
     await flushPromises();
 
     expect(wrapper.find(".post-btn").attributes("aria-label")).toBe(label);
@@ -213,7 +235,10 @@ describe("GuidedTourWidgetTask", () => {
   ])(
     "tells the assistive technologies that the task is %s",
     async (status, text) => {
-      const wrapper = mountTask(createTask(status), createGuidedTourManager());
+      const wrapper = await mountTask(
+        createTask(status),
+        createGuidedTourManager(),
+      );
       await flushPromises();
 
       expect(wrapper.find(".guidedtour-widget-item-main").text()).toBe(text);

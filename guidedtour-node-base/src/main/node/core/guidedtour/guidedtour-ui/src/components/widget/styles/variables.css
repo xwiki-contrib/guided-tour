@@ -2,4 +2,5 @@
 :root {
   --guidedtour-text-color: var(--text-muted);
   --guidedtour-background-color-secondary: var(--xwiki-background-secondary-color);
+  --shake-magnitude: 0.4em;
 }
