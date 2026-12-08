@@ -1071,7 +1071,7 @@
       <content>Click Done to save your changes.</content>
     </property>
     <property type="String">
-      <element>.realtime-action-done, body:not(:has(template#realtime-edit-toolbar)) .bottombuttons .btn[name="action_save"], body:not(:has(template#realtime-edit-toolbar)) .inplace-editing-buttons .btn[name="action_save"]</element>
+      <element>.realtime-action-done, body:not(:has(.realtime-edit-toolbar)) .bottombuttons .btn[name="action_save"], body:not(:has(.realtime-edit-toolbar)) .inplace-editing-buttons .btn[name="action_save"]</element>
     </property>
     <property type="Long">
       <order>5</order>

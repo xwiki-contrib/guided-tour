@@ -1282,7 +1282,7 @@
       <content>Click Done to save your page.</content>
     </property>
     <property type="String">
-      <element>.realtime-action-done, body:not(:has(template#realtime-edit-toolbar)) .bottombuttons .btn[name="action_save"], body:not(:has(template#realtime-edit-toolbar)) .inplace-editing-buttons .btn[name="action_save"]</element>
+      <element>.realtime-action-done, body:not(:has(.realtime-edit-toolbar)) .bottombuttons .btn[name="action_save"], body:not(:has(.realtime-edit-toolbar)) .inplace-editing-buttons .btn[name="action_save"]</element>
     </property>
     <property type="Long">
       <order>6</order>
@@ -1701,7 +1701,7 @@
       <backdrop/>
     </property>
     <property type="LargeString">
-      <content>This is the editor, where you write the content of your page. You can change it now or later, then click Next.</content>
+      <content>This is the editor, where you write your page's content. You can change it now or later. Feel free to look around, and when you're done, click Next to continue the tour!</content>
     </property>
     <property type="String">
       <element>#xwikieditcontent:not(.inplace-editing-buttons), #xwikicontent.cke_editable</element>

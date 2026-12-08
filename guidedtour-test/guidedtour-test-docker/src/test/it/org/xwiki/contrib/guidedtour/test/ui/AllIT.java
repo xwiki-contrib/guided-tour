@@ -27,7 +27,25 @@ import org.xwiki.test.docker.junit5.UITest;
  *
  * @version $Id$
  */
-@UITest
+@UITest(
+    properties = {
+        // The mentions of the "Edit a page" task need the notification filters, see the configuration of MentionsIT in
+        // xwiki-platform.
+        "xwikiDbHbmCommonExtraMappings=notification-filter-preferences.hbm.xml"
+    },
+    extraJARs = {
+        // A JAR contributing a Hibernate mapping file can't be installed as an extension, see XWIKI-19932.
+        "org.xwiki.platform:xwiki-platform-notifications-filters-default",
+        // The Solr store can't be installed as an extension, see XWIKI-21594.
+        "org.xwiki.platform:xwiki-platform-eventstream-store-solr",
+        // The Solr store brings the annotation core, whose storage has to be next to it, for the annotations of the
+        // "Add an annotation" task.
+        "org.xwiki.platform:xwiki-platform-annotation-io",
+        // The notifications REST endpoints have to be registered before XWikiJaxRsApplication is initialized.
+        "org.xwiki.platform:xwiki-platform-notifications-rest"
+    },
+    resolveExtraJARs = true
+)
 class AllIT
 {
     @Nested
