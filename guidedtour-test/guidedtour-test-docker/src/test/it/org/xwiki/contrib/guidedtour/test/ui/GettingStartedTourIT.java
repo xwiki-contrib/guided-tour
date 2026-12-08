@@ -102,12 +102,13 @@ class GettingStartedTourIT extends AbstractGuidedTourIT
 
         new TourWidget().clickTask("CreatePage");
         TourStepPopover popover = new TourStepPopover().waitForStep("Welcome to XWiki! This tour shows you the basics."
-            + " You start by creating your own tutorial page in the Sandbox.");
+            + " You start by creating your own tutorial page in the Sandbox. Move between steps with the Next and"
+            + " Previous buttons, or with the arrow keys.");
         popover.clickNext();
         popover.waitForStep("Click Create to add a new page.").clickHighlightedElementAndWaitForPageReload();
 
         popover.waitForStep("This is the title of your new page. Type one that includes your name, for example"
-            + " \"Tutorial page of Alice\", then click Next.");
+            + " \"Tutorial page of Alice\", then go to the next step.");
         CreatePagePage createPage = new CreatePagePage();
         String templateProvider = "GuidedTour.Tours.GettingStarted.Code.TutorialPageTemplateProvider";
         assertThat(createPage.getAvailableTemplates(), hasItem(templateProvider));
@@ -132,11 +133,11 @@ class GettingStartedTourIT extends AbstractGuidedTourIT
     @Order(2)
     void leaveComment(TestUtils setup)
     {
-        TourStepPopover popover = startTask(setup, "LeaveComment", "leave a comment on");
+        TourStepPopover popover = startTask(setup, "LeaveComment", "leave a comment on", "go to");
         popover.waitForStep("The Comments section is where you discuss the page with other users. Click Comment to"
             + " write a new comment.").clickHighlightedElement();
 
-        popover.waitForStep("Write your comment, then click Next.");
+        popover.waitForStep("Write your comment, then go to the next step.");
         OpenedCommentForm.newComment().addToContentField("Thanks for the tour!");
         popover.clickNext();
         popover.waitForStep("Click Add comment to publish it.").clickHighlightedElement();
@@ -155,13 +156,13 @@ class GettingStartedTourIT extends AbstractGuidedTourIT
     @Order(3)
     void addAnnotation(TestUtils setup) throws Exception
     {
-        TourStepPopover popover = startTask(setup, "AddAnnotation", "annotate some text of");
+        TourStepPopover popover = startTask(setup, "AddAnnotation", "annotate some text of", "continue to");
         popover.waitForStep("Select some text of your tutorial page and press Ctrl + M (Cmd + M on Mac) to annotate it."
-            + " Click Next once the annotation form is open.");
+            + " Once the annotation form is open, go to the next step.");
         new AnnotatablePage().beginAddAnnotation("open source wiki platform");
         popover.clickNext();
 
-        popover.waitForStep("Write your annotation, then click Next.");
+        popover.waitForStep("Write your annotation, then continue to the next step.");
         OpenedCommentForm.newAnnotation().addToContentField("XWiki is also a development platform.");
         popover.clickNext();
         popover.waitForStep("Click Add annotation.").clickHighlightedElement();
@@ -188,11 +189,12 @@ class GettingStartedTourIT extends AbstractGuidedTourIT
     @Order(4)
     void uploadAttachment(TestUtils setup, TestConfiguration testConfiguration) throws Exception
     {
-        TourStepPopover popover = startTask(setup, "UploadAttachment", "attach a file to");
+        TourStepPopover popover = startTask(setup, "UploadAttachment", "attach a file to", "go to");
         popover.waitForStep("The Attachments section lists the files attached to the page. Click Attachments to open"
             + " it.").clickHighlightedElement();
 
-        popover.waitForStep("Click Browse and choose a file from your computer. Click Next once it is uploaded.");
+        popover.waitForStep("Click Browse and choose a file from your computer. Once it is uploaded, continue to the"
+            + " next step.");
         AttachmentsPane attachments = new AttachmentsPane();
         attachments.setFileToUpload(new File(testConfiguration.getBrowser().getTestResourcesPath(),
             "GettingStartedTourIT/notes.txt").getAbsolutePath());
@@ -213,11 +215,11 @@ class GettingStartedTourIT extends AbstractGuidedTourIT
     void editPage(TestUtils setup) throws Exception
     {
         TourStepPopover popover =
-            startTask(setup, "EditPage", "insert a macro, mention a user and insert an image on");
+            startTask(setup, "EditPage", "insert a macro, mention a user and insert an image on", "continue to");
         popover.waitForStep("Click Edit to change the content of your tutorial page.").clickHighlightedElement();
 
         popover.waitForStep("Insert a macro: type /info and select the Info Box macro. You can then change the text of"
-            + " the info box. Click Next when you are done.");
+            + " the info box. When you're done, go to the next step.");
         RichTextAreaElement textArea = new CKEditor("content").waitToLoad().getRichTextArea();
         // Insert the macro in a new paragraph, at the end of the page. The keys that follow a key combination are
         // sent separately, since Firefox keeps the modifier pressed until the end of the keys sent at once.
@@ -228,7 +230,7 @@ class GettingStartedTourIT extends AbstractGuidedTourIT
         popover.clickNext();
 
         popover.waitForStep("Mention a user: type @ and select a user to mention. They get a notification once you save"
-            + " the page. Click Next when you are done.");
+            + " the page. When you're done, continue to the next step.");
         // Mention the user in a new paragraph, at the start of the page.
         textArea.click();
         textArea.sendKeys(Keys.chord(Keys.CONTROL, Keys.HOME));
@@ -237,7 +239,7 @@ class GettingStartedTourIT extends AbstractGuidedTourIT
         popover.clickNext();
 
         popover.waitForStep("Insert an image: type /image and select Image in the Content section. Select the image of"
-            + " your page, or upload one, and insert it. Click Next when you are done.");
+            + " your page, or upload one, and insert it, then go to the next step.");
         // Insert the image in a new paragraph, at the start of the page.
         textArea.click();
         textArea.sendKeys(Keys.chord(Keys.CONTROL, Keys.HOME));
@@ -264,7 +266,7 @@ class GettingStartedTourIT extends AbstractGuidedTourIT
     @Order(6)
     void compareVersions(TestUtils setup)
     {
-        TourStepPopover popover = startTask(setup, "CompareVersions", "compare 2 versions of");
+        TourStepPopover popover = startTask(setup, "CompareVersions", "compare 2 versions of", "go to");
         popover.waitForStep("The History section lists the versions of the page. Click History to open it.")
             .clickHighlightedElement();
         popover.waitForStep("Click Compare selected versions to see what changed between the last two versions of the"
@@ -281,15 +283,16 @@ class GettingStartedTourIT extends AbstractGuidedTourIT
      * @param setup the test utilities
      * @param taskId the id of the task
      * @param action what the user does in the task, as written in its introduction
+     * @param goToNextStep how the introduction asks to go to the next step, "go to" or "continue to"
      * @return the popover, on the step after the introduction
      */
-    private TourStepPopover startTask(TestUtils setup, String taskId, String action)
+    private TourStepPopover startTask(TestUtils setup, String taskId, String action, String goToNextStep)
     {
         setup.gotoPage(TUTORIAL_PAGE);
         new TourWidget().clickTask(taskId);
         TourStepPopover popover = new TourStepPopover().waitForStep("In this task, you " + action
             + " the tutorial page you created in the \"Create a page\" task. If another page is open, go to your"
-            + " tutorial page first, then click Next.");
+            + " tutorial page first, then " + goToNextStep + " the next step.");
         popover.clickNext();
         return popover;
     }

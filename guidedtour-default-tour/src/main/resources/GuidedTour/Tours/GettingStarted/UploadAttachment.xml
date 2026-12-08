@@ -224,7 +224,7 @@
       <backdrop/>
     </property>
     <property type="LargeString">
-      <content>In this task, you attach a file to the tutorial page you created in the "Create a page" task. If another page is open, go to your tutorial page first, then click Next.</content>
+      <content>In this task, you attach a file to the tutorial page you created in the "Create a page" task. If another page is open, go to your tutorial page first, then go to the next step.</content>
     </property>
     <property type="String">
       <element/>
@@ -646,7 +646,7 @@
       <backdrop>1</backdrop>
     </property>
     <property type="LargeString">
-      <content>Click Browse and choose a file from your computer. Click Next once it is uploaded.</content>
+      <content>Click Browse and choose a file from your computer. Once it is uploaded, continue to the next step.</content>
     </property>
     <property type="String">
       <element>#AddAttachment</element>

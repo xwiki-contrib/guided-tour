@@ -224,7 +224,7 @@
       <backdrop/>
     </property>
     <property type="LargeString">
-      <content>In this task, you compare 2 versions of the tutorial page you created in the "Create a page" task. If another page is open, go to your tutorial page first, then click Next.</content>
+      <content>In this task, you compare 2 versions of the tutorial page you created in the "Create a page" task. If another page is open, go to your tutorial page first, then go to the next step.</content>
     </property>
     <property type="String">
       <element/>

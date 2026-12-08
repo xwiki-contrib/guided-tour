@@ -224,7 +224,7 @@
       <backdrop/>
     </property>
     <property type="LargeString">
-      <content>Select some text of your tutorial page and press Ctrl + M (Cmd + M on Mac) to annotate it. Click Next once the annotation form is open.</content>
+      <content>Select some text of your tutorial page and press Ctrl + M (Cmd + M on Mac) to annotate it. Once the annotation form is open, go to the next step.</content>
     </property>
     <property type="String">
       <element>body:has(#guidedtour-tutorial-page) #xwikicontent</element>
@@ -435,7 +435,7 @@
       <backdrop>1</backdrop>
     </property>
     <property type="LargeString">
-      <content>Write your annotation, then click Next.</content>
+      <content>Write your annotation, then continue to the next step.</content>
     </property>
     <property type="String">
       <element>.annotation-box-create</element>
@@ -1490,7 +1490,7 @@
       <backdrop/>
     </property>
     <property type="LargeString">
-      <content>In this task, you annotate some text of the tutorial page you created in the "Create a page" task. If another page is open, go to your tutorial page first, then click Next.</content>
+      <content>In this task, you annotate some text of the tutorial page you created in the "Create a page" task. If another page is open, go to your tutorial page first, then continue to the next step.</content>
     </property>
     <property type="String">
       <element/>

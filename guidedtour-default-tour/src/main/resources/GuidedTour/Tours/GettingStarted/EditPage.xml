@@ -435,7 +435,7 @@
       <backdrop/>
     </property>
     <property type="LargeString">
-      <content>Insert a macro: type /info and select the Info Box macro. You can then change the text of the info box. Click Next when you are done.</content>
+      <content>Insert a macro: type /info and select the Info Box macro. You can then change the text of the info box. When you're done, go to the next step.</content>
     </property>
     <property type="String">
       <element>#xwikieditcontent:not(.inplace-editing-buttons), #xwikicontent.cke_editable</element>
@@ -444,7 +444,7 @@
       <order>2</order>
     </property>
     <property type="String">
-      <placement/>
+      <placement>RIGHT_START</placement>
     </property>
     <property type="String">
       <queryParameters/>
@@ -646,7 +646,7 @@
       <backdrop/>
     </property>
     <property type="LargeString">
-      <content>Mention a user: type @ and select a user to mention. They get a notification once you save the page. Click Next when you are done.</content>
+      <content>Mention a user: type @ and select a user to mention. They get a notification once you save the page. When you're done, continue to the next step.</content>
     </property>
     <property type="String">
       <element>#xwikieditcontent:not(.inplace-editing-buttons), #xwikicontent.cke_editable</element>
@@ -655,7 +655,7 @@
       <order>3</order>
     </property>
     <property type="String">
-      <placement/>
+      <placement>RIGHT_START</placement>
     </property>
     <property type="String">
       <queryParameters/>
@@ -857,7 +857,7 @@
       <backdrop/>
     </property>
     <property type="LargeString">
-      <content>Insert an image: type /image and select Image in the Content section. Select the image of your page, or upload one, and insert it. Click Next when you are done.</content>
+      <content>Insert an image: type /image and select Image in the Content section. Select the image of your page, or upload one, and insert it, then go to the next step.</content>
     </property>
     <property type="String">
       <element>#xwikieditcontent:not(.inplace-editing-buttons), #xwikicontent.cke_editable</element>
@@ -866,7 +866,7 @@
       <order>4</order>
     </property>
     <property type="String">
-      <placement/>
+      <placement>RIGHT_START</placement>
     </property>
     <property type="String">
       <queryParameters/>
@@ -1490,7 +1490,7 @@
       <backdrop/>
     </property>
     <property type="LargeString">
-      <content>In this task, you insert a macro, mention a user and insert an image on the tutorial page you created in the "Create a page" task. If another page is open, go to your tutorial page first, then click Next.</content>
+      <content>In this task, you insert a macro, mention a user and insert an image on the tutorial page you created in the "Create a page" task. If another page is open, go to your tutorial page first, then continue to the next step.</content>
     </property>
     <property type="String">
       <element/>
