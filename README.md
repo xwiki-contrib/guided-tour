@@ -10,6 +10,5 @@ Interactive and configurable onboarding tours.
 * Minimal XWiki version supported: XWiki 18.3.0
 * License: LGPL 2.1
 * Translations: N/A
-* Sonar Dashboard: [![Status](https://sonarcloud.io/api/project_badges/measure?project=org.xwiki.contrib.guidedtour
-  :guidedtour&metric=alert_status)](https://sonarcloud.io/dashboard?id=org.xwiki.contrib.guidedtour:guidedtour)
+* Sonar Dashboard: [![Status](https://sonarcloud.io/api/project_badges/measure?project=org.xwiki.contrib.guidedtour:guidedtour&metric=alert_status)](https://sonarcloud.io/dashboard?id=org.xwiki.contrib.guidedtour:guidedtour)
 * Continuous Integration Status: [![Build Status](https://ci.xwiki.org/job/XWiki%20Contrib/job/guided-tour/job/main/badge/icon)](https://ci.xwiki.org/job/XWiki%20Contrib/job/guided-tour/job/main/)
