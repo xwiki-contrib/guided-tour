@@ -56,14 +56,9 @@ $escapetool.xml($services.localization.render($key, ['__LINKSTART__', '__LINKEND
 #set ($docsAriaLabel = $escapetool.xml($services.localization.render('guidedtour.home.docs.linkAriaLabel')))
 #set ($docsLinkAttributes = "target=""_blank"" rel=""noopener noreferrer"" aria-label=""$docsAriaLabel""")
 #set ($docsLinkStartTag = "&lt;a href=""$docsURL"" $docsLinkAttributes&gt;")
-## Only the tours themselves are needed here (to count them), so skip loading their tasks.
-#set ($tours = $services.guidedtour.getAllTours(false))
-#set ($activeToursCount = 0)
-#foreach ($tour in $tours)
-  #if ($tour.isActive())
-    #set ($activeToursCount = $activeToursCount + 1)
-  #end
-#end
+## Only the number of tours is needed here, so get their references without loading them.
+#set ($tours = $services.guidedtour.getAllTourReferences(false))
+#set ($activeToursCount = $services.guidedtour.getAllTourReferences(true).size())
 #if ($activeToursCount == 0 &amp;&amp; !$tours.isEmpty())
   #set ($helper = $services.localization.render('guidedtour.home.manage.helper.noneWithDisabled'))
 #else
