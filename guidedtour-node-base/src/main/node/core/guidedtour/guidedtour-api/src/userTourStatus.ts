@@ -49,7 +49,8 @@ enum WidgetState {
 interface TourProgress {
   /**
    * Whether the next task of the tour should be started automatically when a task is finished. Disabled when the
-   * user closes or skips a task of the tour, enabled again when the tour is reset. Enabled when missing.
+   * user closes or skips a task of the tour, or skips the whole tour, enabled again when the tour is reset. Enabled
+   * when missing.
    */
   callToAction: boolean;
   /**

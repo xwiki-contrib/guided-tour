@@ -232,7 +232,7 @@ describe("DefaultGuidedTourManager", () => {
       expect((await getTask("tour1", "task1")).status).toBe(TODO);
     });
 
-    it("skips only the tasks left to do when skipping a tour", async () => {
+    it("skips only the tasks left to do and disables the call to action when skipping a tour", async () => {
       await loadManager(
         createUserStatus({
           tour1: { callToAction: true, tasksStatus: { task1: DONE } },
@@ -242,11 +242,14 @@ describe("DefaultGuidedTourManager", () => {
       await manager.skipTour("tour1");
 
       expect(mocks.saveStatus).toHaveBeenCalledTimes(1);
-      expect(getLastSavedStatus().toursStatus.tour1.tasksStatus).toEqual({
-        task1: DONE,
-        task2: SKIPPED,
-        inactive: SKIPPED,
-        task3: SKIPPED,
+      expect(getLastSavedStatus().toursStatus.tour1).toEqual({
+        callToAction: false,
+        tasksStatus: {
+          task1: DONE,
+          task2: SKIPPED,
+          inactive: SKIPPED,
+          task3: SKIPPED,
+        },
       });
     });
 

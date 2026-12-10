@@ -166,7 +166,8 @@ export interface GuidedTourManager {
   resetTour(tourId: string): Promise<void>;
 
   /**
-   * Skip all the TODO tasks of a tour. The new status is saved at once, for all the tasks.
+   * Skip all the TODO tasks of a tour, and stop starting the next tasks of the tour automatically. The new status is
+   * saved at once, for all the tasks.
    * @param tourId - The id of the tour to skip.
    * @since 0.2
    */

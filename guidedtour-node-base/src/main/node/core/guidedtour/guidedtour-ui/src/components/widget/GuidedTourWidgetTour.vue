@@ -157,7 +157,7 @@ const statusText = computed(() =>
 );
 
 /**
- * Skip all the TODO tasks of the tour.
+ * Skip all the TODO tasks of the tour, and stop starting the next tasks of the tour automatically.
  */
 async function onSkipTour() {
   await guidedTourManager.skipTour(props.tour.id);
