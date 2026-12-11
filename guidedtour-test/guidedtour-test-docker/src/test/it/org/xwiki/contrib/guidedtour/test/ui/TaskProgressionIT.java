@@ -21,7 +21,6 @@ package org.xwiki.contrib.guidedtour.test.ui;
 
 import java.util.List;
 
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
 import org.xwiki.contrib.guidedtour.test.po.GuidedTourTestUtils.Step;
@@ -253,9 +252,6 @@ class TaskProgressionIT extends AbstractGuidedTourIT
      */
     @Test
     @Order(4)
-    // Skipping a tour only changes the status of its tasks, without disabling the call to action of the tour like
-    // skipping a task does, so the next task is started.
-    @Disabled("GUIDEDTOUR-35")
     void skippingATourStopsStartingTheNextTasks(TestUtils setup, TestReference testReference) throws Exception
     {
         String userName = "GuidedTourSkipTourUser";
