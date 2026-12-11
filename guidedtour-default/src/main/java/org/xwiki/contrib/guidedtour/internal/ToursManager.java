@@ -20,6 +20,7 @@
 package org.xwiki.contrib.guidedtour.internal;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -33,6 +34,7 @@ import org.xwiki.contrib.guidedtour.api.dtos.TourDTO;
 import org.xwiki.contrib.guidedtour.api.enums.TourProperty;
 import org.xwiki.contrib.guidedtour.api.exceptions.DuplicatedIdException;
 import org.xwiki.contrib.guidedtour.api.exceptions.InvalidIdException;
+import org.xwiki.contrib.guidedtour.internal.util.ObjectQueryBuilder;
 import org.xwiki.contrib.guidedtour.internal.util.QueryUtil;
 import org.xwiki.job.JobException;
 import org.xwiki.job.JobExecutor;
@@ -63,9 +65,10 @@ import static org.xwiki.contrib.guidedtour.internal.util.GuidedTourConstants.TOU
 @Singleton
 public class ToursManager
 {
-    private static final String GET_ALL_TOURS_QUERY = """
-        select doc.fullName from XWikiDocument doc, BaseObject obj where doc.translation = 0 and doc.fullName = \
-        obj.name and obj.className = :class and doc.name <> :excludeName""";
+    private static final String GET_TOURS_QUERY_FROM = "select doc.fullName from XWikiDocument doc, BaseObject obj";
+
+    private static final String GET_TOURS_QUERY_WHERE = " where doc.translation = 0 and doc.fullName = obj.name and "
+        + "obj.className = :class and doc.name <> :excludeName";
 
     private static final String EXCLUDE_NAME = "TourTemplate";
 
@@ -145,9 +148,7 @@ public class ToursManager
      */
     public List<TourDTO> getAllTours(boolean withTasks) throws QueryException, XWikiException, InvalidIdException
     {
-        Map<String, Object> parameters =
-            Map.of("excludeName", EXCLUDE_NAME, "class", this.localSerializer.serialize(TOUR_CLASS));
-        List<DocumentReference> docRefs = this.queryUtil.executeQuery(GET_ALL_TOURS_QUERY, parameters);
+        List<DocumentReference> docRefs = getTourReferences(Map.of());
         List<TourDTO> tours = new ArrayList<>(docRefs.size());
         XWikiContext wikiContext = this.wikiContextProvider.get();
         XWiki wiki = wikiContext.getWiki();
@@ -164,6 +165,46 @@ public class ToursManager
             tours.add(dto);
         }
         return tours;
+    }
+
+    /**
+     * Checks whether there is at least one available tour, i.e. an active tour with at least one available task (see
+     * {@link TasksManager#hasAvailableTasks(DocumentReference)}), that the current user can view. These are the tours
+     * that the guided tour widget displays, so it's not needed when there is none. The tours are checked one by one,
+     * until one with an available task is found.
+     *
+     * @return {@code true} if there is at least one available tour, {@code false} otherwise
+     * @throws QueryException if there is an error while executing the HQL queries
+     * @since 0.2
+     */
+    public boolean hasAvailableTours() throws QueryException
+    {
+        for (DocumentReference tourReference : getTourReferences(Map.of(TourProperty.IS_ACTIVE, true))) {
+            if (this.tasksManager.hasAvailableTasks(tourReference)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Gets the references of the tours that the current user can view, excluding the template. Unlike
+     * {@link #getAllTours(boolean)}, the tour documents aren't loaded.
+     *
+     * @param filters the values of the tour properties to keep, e.g. {@link TourProperty#IS_ACTIVE} {@code true} to
+     *     keep only the active tours; empty to keep all the tours
+     * @return the references of the tours
+     * @throws QueryException if there is an error while executing the HQL query
+     * @throws IllegalArgumentException if a property can't be filtered on
+     * @since 0.2
+     */
+    public List<DocumentReference> getTourReferences(Map<TourProperty, Object> filters) throws QueryException
+    {
+        ObjectQueryBuilder query = new ObjectQueryBuilder(GET_TOURS_QUERY_FROM, GET_TOURS_QUERY_WHERE).filter(filters);
+        Map<String, Object> parameters = new HashMap<>(query.getParameters());
+        parameters.put("excludeName", EXCLUDE_NAME);
+        parameters.put("class", this.localSerializer.serialize(TOUR_CLASS));
+        return this.queryUtil.executeQuery(query.getStatement(), parameters);
     }
 
     /**

@@ -162,10 +162,13 @@
     </property>
     <property type="LargeString">
       <content>{{velocity}}
+## Load the widget only when it has a tour to display.
+#if ($services.guidedtour.hasAvailableTours())
 {{html}}
 &lt;script type="module" src="$services.webjars.url('org.xwiki.contrib.guidedtour:guidedtour-webjar', 'index.es.js')"/&gt;
 &lt;div id="guidedtour-uix"/&gt;
 {{/html}}
+#end
 {{/velocity}}</content>
     </property>
     <property type="String">

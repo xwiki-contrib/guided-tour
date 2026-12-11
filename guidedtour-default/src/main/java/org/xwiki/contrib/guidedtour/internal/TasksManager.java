@@ -35,6 +35,7 @@ import org.xwiki.contrib.guidedtour.api.dtos.TaskDTO;
 import org.xwiki.contrib.guidedtour.api.enums.TourProperty;
 import org.xwiki.contrib.guidedtour.api.exceptions.DuplicatedIdException;
 import org.xwiki.contrib.guidedtour.api.exceptions.InvalidIdException;
+import org.xwiki.contrib.guidedtour.internal.util.ObjectQueryBuilder;
 import org.xwiki.contrib.guidedtour.internal.util.QueryUtil;
 import org.xwiki.model.reference.DocumentReference;
 import org.xwiki.model.reference.DocumentReferenceResolver;
@@ -74,11 +75,15 @@ public class TasksManager
         select doc.fullName from XWikiDocument doc, BaseObject obj where doc.translation = 0 and doc.fullName = \
         obj.name and obj.className = :class and doc.space = :space and doc.name = :taskName""";
 
-    private static final String GET_ALL_TASKS_QUERY = """
-        select doc.fullName from XWikiDocument doc, BaseObject obj, LongProperty orderProp where doc.translation = \
-        0 and doc.fullName = obj.name and obj.className = :class and doc.space = :space and obj.id = \
-        orderProp.id.id and orderProp.id.name = 'order' and lower(doc.title) like lower(:titleFilter) \
-        order by orderProp.value asc""";
+    private static final String GET_TASKS_QUERY_FROM = "select doc.fullName from XWikiDocument doc, BaseObject obj";
+
+    private static final String GET_TASKS_QUERY_WHERE = " where doc.translation = 0 and doc.fullName = obj.name and "
+        + "obj.className = :class and doc.space = :space and lower(doc.title) like lower(:titleFilter)";
+
+    // Keep only the tasks with at least one step. A task usually has several steps, so they're checked with "exists"
+    // rather than joined, which would return the task once per step.
+    private static final String WITH_STEPS_CONDITION = " and exists (select step.id from BaseObject step where "
+        + "step.name = doc.fullName and step.className = :stepClass)";
 
     private static final String TASK_NOT_FOUND_ERROR = "Task with the given id [%s] does not exists.";
 
@@ -176,14 +181,7 @@ public class TasksManager
         throws QueryException, XWikiException, InvalidIdException
     {
         DocumentReference tourDocRef = getTourReference(tourId);
-        String parentSpace = this.localSerializer.serialize(tourDocRef.getLastSpaceReference());
-        String taskClass = this.localSerializer.serialize(TASK_CLASS);
-        // XWiki escapes the LIKE wildcards of the literal part of the title filter, and adds the matching escape
-        // clause to the query.
-        List<DocumentReference> docRefs = this.queryUtil.executeQuery(GET_ALL_TASKS_QUERY, query -> query
-            .bindValue(SPACE_KEY, parentSpace)
-            .bindValue(CLASS_FILTER, taskClass)
-            .bindValue(TITLE_FILTER).anyChars().literal(StringUtils.defaultIfBlank(filteredTitle, "")).anyChars());
+        List<DocumentReference> docRefs = getTaskReferences(tourDocRef, filteredTitle, Map.of(), false);
         List<TaskDTO> tasks = new ArrayList<>(docRefs.size());
         XWikiContext wikiContext = this.wikiContextProvider.get();
         XWiki wiki = wikiContext.getWiki();
@@ -206,6 +204,56 @@ public class TasksManager
     public List<TaskDTO> getAllTasks(String tourId) throws QueryException, XWikiException, InvalidIdException
     {
         return getAllTasks(tourId, "");
+    }
+
+    /**
+     * Checks whether a tour has at least one available task, i.e. an active task with at least one step, that the
+     * current user can view. These are the tasks that the guided tour widget displays.
+     *
+     * @param tourReference the reference of the tour document
+     * @return {@code true} if the tour has at least one available task, {@code false} otherwise
+     * @throws QueryException if there is an error while executing the HQL query
+     * @since 0.2
+     */
+    public boolean hasAvailableTasks(DocumentReference tourReference) throws QueryException
+    {
+        // Like isTaskAvailable() in guidedtour-api.
+        return !getTaskReferences(tourReference, "", Map.of(TourProperty.IS_ACTIVE, true), true).isEmpty();
+    }
+
+    /**
+     * Gets the references of the tasks of a tour that the current user can view, sorted by their order.
+     *
+     * @param tourReference the reference of the tour document
+     * @param filteredTitle the title to filter the tasks by, can be empty or null if no filtering is needed
+     * @param filters the values of the task properties to keep, e.g. {@link TourProperty#IS_ACTIVE} {@code true} to
+     *     keep only the active tasks; empty to keep all the tasks
+     * @param onlyWithSteps {@code true} to keep only the tasks with at least one step
+     * @return the references of the tasks
+     * @throws QueryException if there is an error while executing the HQL query
+     */
+    private List<DocumentReference> getTaskReferences(DocumentReference tourReference, String filteredTitle,
+        Map<TourProperty, Object> filters, boolean onlyWithSteps) throws QueryException
+    {
+        String parentSpace = this.localSerializer.serialize(tourReference.getLastSpaceReference());
+        String taskClass = this.localSerializer.serialize(TASK_CLASS);
+        ObjectQueryBuilder builder =
+            new ObjectQueryBuilder(GET_TASKS_QUERY_FROM, GET_TASKS_QUERY_WHERE).filter(filters);
+        if (onlyWithSteps) {
+            builder.condition(WITH_STEPS_CONDITION);
+        }
+        builder.orderBy(TourProperty.ORDER);
+        // XWiki escapes the LIKE wildcards of the literal part of the title filter, and adds the matching escape
+        // clause to the query.
+        return this.queryUtil.executeQuery(builder.getStatement(), query -> {
+            query.bindValue(SPACE_KEY, parentSpace)
+                .bindValue(CLASS_FILTER, taskClass)
+                .bindValue(TITLE_FILTER).anyChars().literal(StringUtils.defaultIfBlank(filteredTitle, "")).anyChars();
+            builder.getParameters().forEach(query::bindValue);
+            if (onlyWithSteps) {
+                query.bindValue("stepClass", this.localSerializer.serialize(STEP_CLASS));
+            }
+        });
     }
 
     /**

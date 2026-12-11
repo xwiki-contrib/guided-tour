@@ -20,17 +20,21 @@
 package org.xwiki.contrib.guidedtour.script;
 
 import java.util.List;
+import java.util.Map;
 
 import javax.inject.Inject;
 import javax.inject.Named;
 import javax.inject.Singleton;
 
+import org.apache.commons.lang3.exception.ExceptionUtils;
+import org.slf4j.Logger;
 import org.xwiki.component.annotation.Component;
 import org.xwiki.contrib.guidedtour.api.dtos.TaskDTO;
-import org.xwiki.contrib.guidedtour.api.dtos.TourDTO;
+import org.xwiki.contrib.guidedtour.api.enums.TourProperty;
 import org.xwiki.contrib.guidedtour.api.exceptions.InvalidIdException;
 import org.xwiki.contrib.guidedtour.internal.TasksManager;
 import org.xwiki.contrib.guidedtour.internal.ToursManager;
+import org.xwiki.model.reference.DocumentReference;
 import org.xwiki.query.QueryException;
 import org.xwiki.script.service.ScriptService;
 import org.xwiki.stability.Unstable;
@@ -55,6 +59,9 @@ public class GuidedTourScriptService implements ScriptService
     @Inject
     private ToursManager toursManager;
 
+    @Inject
+    private Logger logger;
+
     /**
      * Get the list of tasks for a given tour and filter them by the given title.
      *
@@ -72,18 +79,35 @@ public class GuidedTourScriptService implements ScriptService
     }
 
     /**
-     * Get all the tours the current user can view, excluding the tour template.
+     * Get the references of all the tours the current user can view, excluding the tour template. The tour documents
+     * aren't loaded, so it's cheaper than loading the tours when only their references or their number are needed.
      *
-     * @param withTasks {@code true} to also load the tasks of each tour, {@code false} when only the tour information
-     *     (e.g. title or active state) is needed
-     * @return the list of tours
+     * @param onlyActive {@code true} to only retrieve the active tours, {@code false} to retrieve all of them
+     * @return the references of the tours
      * @throws QueryException if an error occurs while executing the query
-     * @throws XWikiException if there is an error while interacting with the XWiki API
-     * @throws InvalidIdException if a tour returned by the query has no tour object
      * @since 0.2
      */
-    public List<TourDTO> getAllTours(boolean withTasks) throws QueryException, XWikiException, InvalidIdException
+    public List<DocumentReference> getAllTourReferences(boolean onlyActive) throws QueryException
     {
-        return this.toursManager.getAllTours(withTasks);
+        return this.toursManager.getTourReferences(onlyActive ? Map.of(TourProperty.IS_ACTIVE, true) : Map.of());
+    }
+
+    /**
+     * Check whether there is at least one available tour, i.e. an active tour with at least one active task that has
+     * steps, that the current user can view. The guided tour widget is only loaded when there is one.
+     *
+     * @return {@code true} if there is at least one available tour, {@code false} otherwise, including when the check
+     *     fails, so that a failure doesn't break the pages that call it
+     * @since 0.2
+     */
+    public boolean hasAvailableTours()
+    {
+        try {
+            return this.toursManager.hasAvailableTours();
+        } catch (QueryException e) {
+            this.logger.warn("Failed to check whether there are available guided tours. Root cause is [{}].",
+                ExceptionUtils.getRootCauseMessage(e));
+            return false;
+        }
     }
 }

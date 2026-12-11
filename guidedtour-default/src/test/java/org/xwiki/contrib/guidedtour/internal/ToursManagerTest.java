@@ -73,6 +73,21 @@ class ToursManagerTest
 
     private static final String SERIALIZED_CLASS = "XWiki.GuidedTour.TourClass";
 
+    private static final String GET_ALL_TOURS_QUERY = "select doc.fullName from XWikiDocument doc, BaseObject obj "
+        + "where doc.translation = 0 and doc.fullName = obj.name and obj.className = :class and doc.name <> "
+        + ":excludeName";
+
+    private static final String GET_ACTIVE_TOURS_QUERY = "select doc.fullName from XWikiDocument doc, BaseObject obj, "
+        + "IntegerProperty prop0 where doc.translation = 0 and doc.fullName = obj.name and obj.className = :class "
+        + "and doc.name <> :excludeName and obj.id = prop0.id.id and prop0.id.name = :prop0Name "
+        + "and prop0.value = :prop0Value";
+
+    private static final Map<String, Object> GET_TOURS_PARAMETERS =
+        Map.of("excludeName", "TourTemplate", "class", SERIALIZED_CLASS);
+
+    private static final Map<String, Object> GET_ACTIVE_TOURS_PARAMETERS = Map.of("excludeName", "TourTemplate",
+        "class", SERIALIZED_CLASS, "prop0Name", "isActive", "prop0Value", 1);
+
     private final TourDTO tourDTO = new TourDTO(TOUR_ID, "dto Title", true, "description");
 
     private final TourDTO tourDTOUpdated = new TourDTO(TOUR_ID, "updated title", false, "description");
@@ -160,9 +175,7 @@ class ToursManagerTest
     void getAllTours() throws Exception
     {
         when(this.localSerializer.serialize(TOUR_CLASS)).thenReturn(SERIALIZED_CLASS);
-        when(this.queryUtil.executeQuery("select doc.fullName from XWikiDocument doc, BaseObject obj "
-            + "where doc.translation = 0 and doc.fullName = obj.name and obj.className = :class and doc.name <> "
-            + ":excludeName", Map.of("excludeName", "TourTemplate", "class", SERIALIZED_CLASS))).thenReturn(
+        when(this.queryUtil.executeQuery(GET_ALL_TOURS_QUERY, GET_TOURS_PARAMETERS)).thenReturn(
             List.of(this.documentReference));
         when(this.xwiki.getDocument(this.documentReference, this.wikiContext)).thenReturn(this.xwikiDocument);
         when(this.xwikiDocument.getXObject(TOUR_CLASS)).thenReturn(this.baseObject);
@@ -183,9 +196,7 @@ class ToursManagerTest
     void getAllToursWithoutTasks() throws Exception
     {
         when(this.localSerializer.serialize(TOUR_CLASS)).thenReturn(SERIALIZED_CLASS);
-        when(this.queryUtil.executeQuery("select doc.fullName from XWikiDocument doc, BaseObject obj "
-            + "where doc.translation = 0 and doc.fullName = obj.name and obj.className = :class and doc.name <> "
-            + ":excludeName", Map.of("excludeName", "TourTemplate", "class", SERIALIZED_CLASS))).thenReturn(
+        when(this.queryUtil.executeQuery(GET_ALL_TOURS_QUERY, GET_TOURS_PARAMETERS)).thenReturn(
             List.of(this.documentReference));
         when(this.baseObject.getStringValue("title")).thenReturn("tour title");
         when(this.baseObject.getIntValue("isActive")).thenReturn(0);
@@ -198,6 +209,37 @@ class ToursManagerTest
         assertEquals("tour description", tours.getFirst().getDescription());
         assertTrue(tours.getFirst().getTasksList().isEmpty());
         verifyNoInteractions(this.tasksManager);
+    }
+
+    @Test
+    void hasAvailableTours() throws Exception
+    {
+        DocumentReference emptyTourReference = new DocumentReference("wiki", List.of("Tours", "Empty"), "WebHome");
+        DocumentReference tourReference = new DocumentReference("wiki", List.of("Tours", "Tour"), "WebHome");
+        when(this.localSerializer.serialize(TOUR_CLASS)).thenReturn(SERIALIZED_CLASS);
+        when(this.queryUtil.executeQuery(GET_ACTIVE_TOURS_QUERY, GET_ACTIVE_TOURS_PARAMETERS)).thenReturn(
+            List.of(emptyTourReference, tourReference));
+        when(this.tasksManager.hasAvailableTasks(tourReference)).thenReturn(true);
+
+        assertTrue(this.toursManager.hasAvailableTours());
+    }
+
+    @Test
+    void hasAvailableToursWhenActiveToursHaveNoAvailableTask() throws Exception
+    {
+        when(this.localSerializer.serialize(TOUR_CLASS)).thenReturn(SERIALIZED_CLASS);
+        when(this.queryUtil.executeQuery(GET_ACTIVE_TOURS_QUERY, GET_ACTIVE_TOURS_PARAMETERS)).thenReturn(
+            List.of(this.documentReference));
+
+        assertFalse(this.toursManager.hasAvailableTours());
+    }
+
+    @Test
+    void hasAvailableToursWhenNoActiveTour() throws Exception
+    {
+        when(this.localSerializer.serialize(TOUR_CLASS)).thenReturn(SERIALIZED_CLASS);
+
+        assertFalse(this.toursManager.hasAvailableTours());
     }
 
     @Test

@@ -87,10 +87,21 @@ class TasksManagerTest
     private static final String SERIALIZED_CLASS = "XWiki.GuidedTour.TaskClass";
 
     private static final String GET_ALL_TASKS_QUERY =
-        "select doc.fullName from XWikiDocument doc, BaseObject obj, LongProperty orderProp "
+        "select doc.fullName from XWikiDocument doc, BaseObject obj, LongProperty prop0 "
             + "where doc.translation = 0 and doc.fullName = obj.name and obj.className = :class "
-            + "and doc.space = :space and obj.id = orderProp.id.id and orderProp.id.name = 'order' "
-            + "and lower(doc.title) like lower(:titleFilter) order by orderProp.value asc";
+            + "and doc.space = :space and lower(doc.title) like lower(:titleFilter) "
+            + "and obj.id = prop0.id.id and prop0.id.name = :prop0Name order by prop0.value asc";
+
+    private static final String GET_AVAILABLE_TASKS_QUERY =
+        "select doc.fullName from XWikiDocument doc, BaseObject obj, IntegerProperty prop0, LongProperty prop1 "
+            + "where doc.translation = 0 and doc.fullName = obj.name and obj.className = :class "
+            + "and doc.space = :space and lower(doc.title) like lower(:titleFilter) "
+            + "and obj.id = prop0.id.id and prop0.id.name = :prop0Name and prop0.value = :prop0Value "
+            + "and exists (select step.id from BaseObject step where step.name = doc.fullName "
+            + "and step.className = :stepClass) and obj.id = prop1.id.id and prop1.id.name = :prop1Name "
+            + "order by prop1.value asc";
+
+    private static final String SERIALIZED_STEP_CLASS = "XWiki.GuidedTour.StepClass";
 
     private static final String GET_TASK_QUERY = "select doc.fullName from XWikiDocument doc, BaseObject obj "
         + "where doc.translation = 0 and doc.fullName = obj.name and obj.className = :class and doc.space = :space "
@@ -201,13 +212,33 @@ class TasksManagerTest
      */
     private void mockGetAllTasks(String titleFilter, List<DocumentReference> tasks) throws QueryException
     {
-        Map<String, Object> parameters =
-            Map.of("space", "tourSpace", "titleFilter", titleFilter, "class", SERIALIZED_CLASS);
-        when(this.queryUtil.executeQuery(eq(GET_ALL_TASKS_QUERY), argThat((Consumer<Query> binder) -> {
+        mockGetTasks(GET_ALL_TASKS_QUERY,
+            Map.of("space", "tourSpace", "titleFilter", titleFilter, "class", SERIALIZED_CLASS, "prop0Name", "order"),
+            tasks);
+    }
+
+    /**
+     * Return the given tasks for the query of the available tasks of the tour.
+     */
+    private void mockGetAvailableTasks(List<DocumentReference> tasks) throws QueryException
+    {
+        mockGetTasks(GET_AVAILABLE_TASKS_QUERY, Map.of("space", "tourSpace", "titleFilter", "%%", "class",
+            SERIALIZED_CLASS, "prop0Name", "isActive", "prop0Value", 1, "prop1Name", "order", "stepClass",
+            SERIALIZED_STEP_CLASS), tasks);
+    }
+
+    /**
+     * Return the given tasks for the given query, when its parameters are the given ones, once XWiki escaped them as it
+     * does before running the query.
+     */
+    private void mockGetTasks(String statement, Map<String, Object> parameters, List<DocumentReference> tasks)
+        throws QueryException
+    {
+        when(this.queryUtil.executeQuery(eq(statement), argThat((Consumer<Query> binder) -> {
             if (binder == null) {
                 return false;
             }
-            Query query = new EscapeLikeParametersQuery(new DefaultQuery(GET_ALL_TASKS_QUERY, Query.HQL, null));
+            Query query = new EscapeLikeParametersQuery(new DefaultQuery(statement, Query.HQL, null));
             binder.accept(query);
             // Reading the statement adds the escape clause, and finds the parameters to escape.
             return query.getStatement().contains("lower(:titleFilter) ESCAPE '!'")
@@ -338,6 +369,24 @@ class TasksManagerTest
 
         assertEquals(1, tasks.size());
         assertEquals(VALIDATED_TASK_ID1, tasks.getFirst().getId());
+    }
+
+    @Test
+    void hasAvailableTasks() throws Exception
+    {
+        when(this.localSerializer.serialize(STEP_CLASS)).thenReturn(SERIALIZED_STEP_CLASS);
+        mockGetAvailableTasks(List.of(this.taskReference1));
+
+        assertTrue(this.tasksManager.hasAvailableTasks(this.tourReference));
+    }
+
+    @Test
+    void hasAvailableTasksWhenNone() throws Exception
+    {
+        when(this.localSerializer.serialize(STEP_CLASS)).thenReturn(SERIALIZED_STEP_CLASS);
+        mockGetAvailableTasks(List.of());
+
+        assertFalse(this.tasksManager.hasAvailableTasks(this.tourReference));
     }
 
     @Test

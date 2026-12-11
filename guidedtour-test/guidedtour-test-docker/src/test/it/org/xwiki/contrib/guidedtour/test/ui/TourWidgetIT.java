@@ -59,6 +59,9 @@ class TourWidgetIT extends AbstractGuidedTourIT
 
     private static final String GETTING_STARTED_TOUR_ID = "xwiki:GuidedTour.Tours.GettingStarted.WebHome";
 
+    private static final DocumentReference GETTING_STARTED_TOUR =
+        new DocumentReference("xwiki", List.of("GuidedTour", "Tours", "GettingStarted"), "WebHome");
+
     /**
      * Tasks and tours can be skipped and reset from the widget, which updates the tour status and the progress.
      * Skipping a tour keeps its done tasks, while resetting a tour resets all its tasks.
@@ -300,5 +303,57 @@ class TourWidgetIT extends AbstractGuidedTourIT
         assertThat(widget.getTourIds(), hasItem(restrictedTourId));
         assertThat(widget.getTourIds(), not(hasItem(this.guidedTour.getTourId(inactiveTour))));
         assertThat(widget.getTourIds(), not(hasItem(this.guidedTour.getTourId(emptyTour))));
+    }
+
+    /**
+     * The widget, and its script, are added to the page only when the user has a tour to follow: an active tour that
+     * they can view, with an active task that has steps and that they can view.
+     */
+    @Test
+    @Order(5)
+    void widgetIsAddedOnlyWithAnAvailableTour(TestUtils setup, TestReference testReference) throws Exception
+    {
+        String userName = "GuidedTourNoAvailableTourUser";
+        SpaceReference space = testReference.getLastSpaceReference();
+        DocumentReference page = this.guidedTour.createPage(new DocumentReference("Page", space), "", "No tour");
+
+        // Getting Started is the only default tour that a user can follow. The others are inactive, empty, or
+        // restricted to administrators.
+        this.guidedTour.denyView(GETTING_STARTED_TOUR, userName);
+
+        DocumentReference inactiveTour = this.guidedTour.createTour(space, "InactiveTour", "Inactive tour", false);
+        DocumentReference taskOfInactiveTour =
+            this.guidedTour.createTask(inactiveTour, "noTourTaskOfInactiveTour", "Task of inactive tour", 0, true);
+        this.guidedTour.addSteps(taskOfInactiveTour, Step.withContent("Task of inactive tour, only step"));
+
+        DocumentReference restrictedTour = this.guidedTour.createTour(space, "RestrictedTour", "Restricted tour", true);
+        DocumentReference taskOfRestrictedTour = this.guidedTour.createTask(restrictedTour,
+            "noTourTaskOfRestrictedTour", "Task of restricted tour", 0, true);
+        this.guidedTour.addSteps(taskOfRestrictedTour, Step.withContent("Task of restricted tour, only step"));
+        this.guidedTour.denyView(restrictedTour, userName);
+
+        // An active tour without any available task: its tasks are inactive, restricted, or without steps.
+        DocumentReference tour = this.guidedTour.createTour(space, "Tour", "Tour without available task", true);
+        DocumentReference inactiveTask =
+            this.guidedTour.createTask(tour, "noTourInactiveTask", "Inactive task", 0, false);
+        this.guidedTour.addSteps(inactiveTask, Step.withContent("Inactive task, only step"));
+        DocumentReference restrictedTask =
+            this.guidedTour.createTask(tour, "noTourRestrictedTask", "Restricted task", 1, true);
+        this.guidedTour.addSteps(restrictedTask, Step.withContent("Restricted task, only step"));
+        this.guidedTour.denyView(restrictedTask, userName);
+        DocumentReference steplessTask =
+            this.guidedTour.createTask(tour, "noTourSteplessTask", "Stepless task", 2, true);
+
+        this.guidedTour.createUserAndLogin(userName);
+        setup.gotoPage(page);
+        assertFalse(new TourWidget().isAddedToPage(), "The widget was added without any tour to follow.");
+
+        // A task with steps can be followed, so the widget is added.
+        this.guidedTour.addSteps(steplessTask, Step.withContent("Task with steps, only step"));
+        setup.gotoPage(page);
+        TourWidget widget = new TourWidget();
+        assertTrue(widget.isAddedToPage(), "The widget wasn't added, although there is a tour to follow.");
+        widget.waitUntilTaskIsDisplayed("noTourSteplessTask");
+        assertEquals(List.of(this.guidedTour.getTourId(tour)), widget.getTourIds());
     }
 }

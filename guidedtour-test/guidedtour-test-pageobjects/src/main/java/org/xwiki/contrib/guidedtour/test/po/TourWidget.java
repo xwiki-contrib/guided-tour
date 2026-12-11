@@ -62,8 +62,25 @@ public class TourWidget extends BaseElement
 
     private static final String RESET_ICON = "fa fa-rotate-right";
 
+    // The element in which the widget is mounted, added to the page along with the widget script.
+    private static final By CONTAINER = By.id("guidedtour-uix");
+
     @FindBy(css = ".guidedtour-widget")
     private WebElement widget;
+
+    /**
+     * Tell whether the widget is added to the current page. It's added only when the current user has at least one
+     * tour to follow, i.e. an active tour with an active task that has steps. Otherwise, neither the widget nor its
+     * script is added to the page.
+     *
+     * @return {@code true} if the widget is added to the current page, {@code false} otherwise
+     * @since 0.2
+     */
+    public boolean isAddedToPage()
+    {
+        // The widget is added to the page when the page is rendered, so there's nothing to wait for.
+        return !getDriver().findElementsWithoutWaiting(CONTAINER).isEmpty();
+    }
 
     /**
      * @return the ids of the tours currently visible in the widget
