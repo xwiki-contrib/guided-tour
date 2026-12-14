@@ -649,7 +649,7 @@
       <content>Write your comment, then go to the next step.</content>
     </property>
     <property type="String">
-      <element>#AddComment</element>
+      <element>#AddComment .commentcontainer</element>
     </property>
     <property type="Long">
       <order>2</order>

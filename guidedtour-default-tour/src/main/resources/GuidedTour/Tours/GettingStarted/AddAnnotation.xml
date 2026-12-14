@@ -438,7 +438,7 @@
       <content>Write your annotation, then continue to the next step.</content>
     </property>
     <property type="String">
-      <element>.annotation-box-create</element>
+      <element>.annotation-box-create .annotationContent</element>
     </property>
     <property type="Long">
       <order>2</order>
