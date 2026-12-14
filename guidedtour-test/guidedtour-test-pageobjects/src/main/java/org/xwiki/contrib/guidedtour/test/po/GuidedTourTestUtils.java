@@ -201,6 +201,20 @@ public class GuidedTourTestUtils
     }
 
     /**
+     * Create a user with the given profile properties and log in with it in the browser. The user isn't deleted when
+     * cleaning up, since it doesn't affect the next tests.
+     *
+     * @param userName the name of the user
+     * @param properties the properties of the user profile, as name and value pairs (e.g. {@code "editor", "Wysiwyg"})
+     * @return the name of the user
+     */
+    public String createUserAndLogin(String userName, Object... properties)
+    {
+        this.setup.createUserAndLogin(userName, PASSWORD, properties);
+        return userName;
+    }
+
+    /**
      * @param tour the reference of a tour page
      * @return the id of the tour, as used by the widget
      */

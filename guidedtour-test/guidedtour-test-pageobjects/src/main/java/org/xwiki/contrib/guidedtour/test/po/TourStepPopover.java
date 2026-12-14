@@ -88,6 +88,17 @@ public class TourStepPopover extends BaseElement
     private static final long STEP_TRANSITION_DURATION = 600;
 
     /**
+     * Returns the outline of the backdrop and the position of the highlighted element, which change while the
+     * highlight moves to the element of a new step, or follows that element as it grows.
+     */
+    private static final String HIGHLIGHT_STATE_SCRIPT = """
+        const path = document.querySelector('.driver-overlay path');
+        const element = document.querySelector('.driver-active-element');
+        const rect = element?.getBoundingClientRect();
+        return (path?.getAttribute('d') ?? '') + '|' + (rect ? [rect.x, rect.y, rect.width, rect.height].join() : '');
+        """;
+
+    /**
      * When the current step was seen displayed for the first time, or {@code 0} if unknown (e.g. after moving to
      * another step without waiting for it), in which case we wait for the whole transition.
      */
@@ -114,8 +125,25 @@ public class TourStepPopover extends BaseElement
     public TourStepPopover waitForStep(String description, int timeout)
     {
         getDriver().waitUntilCondition(driver -> description.equals(getTextWithoutWaiting(DESCRIPTION)), timeout);
-        this.stepDisplayedAt = System.currentTimeMillis();
+        waitUntilHighlightIsStill();
+        // The step transition is over.
+        this.stepDisplayedAt = System.currentTimeMillis() - STEP_TRANSITION_DURATION;
         return this;
+    }
+
+    /**
+     * Wait until the highlight stops moving: until then, a click on the page can land on the backdrop instead of the
+     * highlighted element (e.g. while the comment form grows as its editor loads), which asks to stop the task.
+     */
+    private void waitUntilHighlightIsStill()
+    {
+        String[] previousState = {null};
+        getDriver().waitUntilCondition(driver -> {
+            String state = String.valueOf(getDriver().executeScript(HIGHLIGHT_STATE_SCRIPT));
+            boolean still = state.equals(previousState[0]);
+            previousState[0] = state;
+            return still;
+        });
     }
 
     /**

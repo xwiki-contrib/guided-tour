@@ -39,6 +39,12 @@
       <artifactId>xwiki-platform-livedata-test-pageobjects</artifactId>
       <version>${platform.version}</version>
     </dependency>
+    <!-- Used by AnnotatablePage, to annotate the text of a page while a guided tour step is displayed. -->
+    <dependency>
+      <groupId>org.xwiki.platform</groupId>
+      <artifactId>xwiki-platform-annotation-test-pageobjects</artifactId>
+      <version>${platform.version}</version>
+    </dependency>
     <!-- Used by GuidedTourTestUtils to read the guided tour status stored in the user profile. -->
     <dependency>
       <groupId>com.fasterxml.jackson.core</groupId>

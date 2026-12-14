@@ -20,28 +20,28 @@
  * 02110-1301 USA, or see the FSF site: http://www.fsf.org.
 -->
 
-<xwikidoc version="1.7" reference="GuidedTour.Tours.AdminSection.Managing Users" locale="">
-  <web>GuidedTour.Tours.AdminSection</web>
-  <name>Managing Users</name>
+<xwikidoc version="1.7" reference="GuidedTour.Tours.GettingStarted.AddAnnotation" locale="">
+  <web>GuidedTour.Tours.GettingStarted</web>
+  <name>AddAnnotation</name>
   <language/>
   <defaultLanguage/>
   <translation>0</translation>
   <creator>xwiki:XWiki.Admin</creator>
-  <parent>GuidedTour.Tours.AdminSection.WebHome</parent>
+  <parent>GuidedTour.Tours.GettingStarted.WebHome</parent>
   <author>xwiki:XWiki.Admin</author>
   <contentAuthor>xwiki:XWiki.Admin</contentAuthor>
   <version>1.1</version>
-  <title>Managing Users</title>
+  <title>Add an annotation</title>
   <comment/>
   <minorEdit>false</minorEdit>
   <syntaxId>xwiki/2.1</syntaxId>
-  <hidden>true</hidden>
+  <hidden>false</hidden>
   <content/>
   <object>
-    <name>GuidedTour.Tours.AdminSection.Managing Users</name>
+    <name>GuidedTour.Tours.GettingStarted.AddAnnotation</name>
     <number>0</number>
     <className>XWiki.GuidedTour.StepClass</className>
-    <guid>bdd3b976-f25b-4a27-8938-f1cae2f97277</guid>
+    <guid>ec049fee-4d4c-5274-922d-dbda396552ff</guid>
     <class>
       <name>XWiki.GuidedTour.StepClass</name>
       <customClass/>
@@ -59,7 +59,7 @@
         <displayType/>
         <hint/>
         <name>backdrop</name>
-        <number>6</number>
+        <number>3</number>
         <prettyName>Backdrop</prettyName>
         <unmodifiable>0</unmodifiable>
         <validationMessage/>
@@ -67,13 +67,13 @@
         <classType>com.xpn.xwiki.objects.classes.BooleanClass</classType>
       </backdrop>
       <content>
-        <contenttype>FullyRenderedText</contenttype>
+        <contenttype>PureText</contenttype>
         <customDisplay/>
         <disabled>0</disabled>
-        <editor>---</editor>
+        <editor>PureText</editor>
         <hint/>
         <name>content</name>
-        <number>9</number>
+        <number>1</number>
         <picker>1</picker>
         <prettyName>Content</prettyName>
         <restricted>1</restricted>
@@ -103,7 +103,7 @@
         <disabled>0</disabled>
         <hint/>
         <name>order</name>
-        <number>3</number>
+        <number>0</number>
         <numberType>long</numberType>
         <prettyName>Order</prettyName>
         <size>30</size>
@@ -115,7 +115,7 @@
       <placement>
         <cache>0</cache>
         <customDisplay/>
-        <defaultValue>Top center</defaultValue>
+        <defaultValue/>
         <disabled>0</disabled>
         <displayType>select</displayType>
         <freeText/>
@@ -123,7 +123,7 @@
         <largeStorage>0</largeStorage>
         <multiSelect>0</multiSelect>
         <name>placement</name>
-        <number>5</number>
+        <number>4</number>
         <picker>1</picker>
         <prettyName>Placement</prettyName>
         <relationalStorage>0</relationalStorage>
@@ -134,7 +134,7 @@
         <unmodifiable>0</unmodifiable>
         <validationMessage/>
         <validationRegExp/>
-        <values>LEFT_START=Left start|LEFT_CENTER=Left center|LEFT_END=Left end|TOP_START=Top start|TOP_CENTER=Top center|TOP_END=Top end|RIGHT_START=Right start|RIGHT_CENTER=Right center|RIGHT_END=Right end|BOTTOM_START=Bottom start|BOTTOM_CENTER=Bottom center|BOTTOM_END=Bottom end</values>
+        <values>BOTTOM_START|BOTTOM_CENTER|BOTTOM_END|LEFT_START|LEFT_CENTER|LEFT_END|TOP_START|TOP_CENTER|TOP_END|RIGHT_START|RIGHT_CENTER|RIGHT_END</values>
         <classType>com.xpn.xwiki.objects.classes.StaticListClass</classType>
       </placement>
       <queryParameters>
@@ -142,7 +142,7 @@
         <disabled>0</disabled>
         <hint/>
         <name>queryParameters</name>
-        <number>10</number>
+        <number>7</number>
         <picker>1</picker>
         <prettyName>Query parameters</prettyName>
         <size>30</size>
@@ -159,7 +159,7 @@
         <displayType/>
         <hint/>
         <name>reflex</name>
-        <number>7</number>
+        <number>8</number>
         <prettyName>Reflex</prettyName>
         <unmodifiable>0</unmodifiable>
         <validationMessage/>
@@ -169,7 +169,7 @@
       <targetAction>
         <cache>0</cache>
         <customDisplay/>
-        <defaultValue>View</defaultValue>
+        <defaultValue>NOT_SET</defaultValue>
         <disabled>0</disabled>
         <displayType>select</displayType>
         <freeText/>
@@ -177,218 +177,7 @@
         <largeStorage>0</largeStorage>
         <multiSelect>0</multiSelect>
         <name>targetAction</name>
-        <number>9</number>
-        <picker>1</picker>
-        <prettyName>Target action</prettyName>
-        <relationalStorage>0</relationalStorage>
-        <separator> </separator>
-        <separators>|, </separators>
-        <size>1</size>
-        <sort/>
-        <unmodifiable>0</unmodifiable>
-        <validationMessage/>
-        <validationRegExp/>
-        <values>EDIT=Edit|VIEW=View|COMMENT=Comment|CREATE=Create</values>
-        <classType>com.xpn.xwiki.objects.classes.StaticListClass</classType>
-      </targetAction>
-      <targetPage>
-        <cache>0</cache>
-        <classname/>
-        <customDisplay/>
-        <defaultValue/>
-        <disabled>0</disabled>
-        <displayType>input</displayType>
-        <freeText>allowed</freeText>
-        <hint/>
-        <idField>doc.fullName</idField>
-        <largeStorage>0</largeStorage>
-        <multiSelect>0</multiSelect>
-        <name>targetPage</name>
-        <number>8</number>
-        <picker>1</picker>
-        <prettyName>Target page</prettyName>
-        <relationalStorage>0</relationalStorage>
-        <separator> </separator>
-        <separators/>
-        <size>1</size>
-        <sort/>
-        <sql/>
-        <unmodifiable>0</unmodifiable>
-        <validationMessage/>
-        <validationRegExp/>
-        <valueField/>
-        <classType>com.xpn.xwiki.objects.classes.PageClass</classType>
-      </targetPage>
-    </class>
-    <property type="Integer">
-      <backdrop/>
-    </property>
-    <property type="LargeString">
-      <content>This task will get you acquainted with the tools you will use to manage users as an Admin.</content>
-    </property>
-    <property type="String">
-      <element>#adminsearchmenu</element>
-    </property>
-    <property type="Long">
-      <order>0</order>
-    </property>
-    <property type="String">
-      <placement/>
-    </property>
-    <property type="String">
-      <queryParameters/>
-    </property>
-    <property type="Integer">
-      <reflex>0</reflex>
-    </property>
-    <property type="String">
-      <targetAction>ADMIN</targetAction>
-    </property>
-    <property type="String">
-      <targetPage>XWiki.XWikiPreferences</targetPage>
-    </property>
-  </object>
-  <object>
-    <name>GuidedTour.Tours.AdminSection.Managing Users</name>
-    <number>1</number>
-    <className>XWiki.GuidedTour.StepClass</className>
-    <guid>a6bd6d93-6322-4a35-b0eb-a626ba97caf7</guid>
-    <class>
-      <name>XWiki.GuidedTour.StepClass</name>
-      <customClass/>
-      <customMapping/>
-      <defaultViewSheet/>
-      <defaultEditSheet/>
-      <defaultWeb/>
-      <nameField/>
-      <validationScript/>
-      <backdrop>
-        <customDisplay/>
-        <defaultValue/>
-        <disabled>0</disabled>
-        <displayFormType>select</displayFormType>
-        <displayType/>
-        <hint/>
-        <name>backdrop</name>
         <number>6</number>
-        <prettyName>Backdrop</prettyName>
-        <unmodifiable>0</unmodifiable>
-        <validationMessage/>
-        <validationRegExp/>
-        <classType>com.xpn.xwiki.objects.classes.BooleanClass</classType>
-      </backdrop>
-      <content>
-        <contenttype>FullyRenderedText</contenttype>
-        <customDisplay/>
-        <disabled>0</disabled>
-        <editor>---</editor>
-        <hint/>
-        <name>content</name>
-        <number>9</number>
-        <picker>1</picker>
-        <prettyName>Content</prettyName>
-        <restricted>1</restricted>
-        <rows>5</rows>
-        <size>40</size>
-        <unmodifiable>0</unmodifiable>
-        <validationMessage/>
-        <validationRegExp/>
-        <classType>com.xpn.xwiki.objects.classes.TextAreaClass</classType>
-      </content>
-      <element>
-        <customDisplay/>
-        <disabled>0</disabled>
-        <hint/>
-        <name>element</name>
-        <number>2</number>
-        <picker>1</picker>
-        <prettyName>Element</prettyName>
-        <size>30</size>
-        <unmodifiable>0</unmodifiable>
-        <validationMessage/>
-        <validationRegExp/>
-        <classType>com.xpn.xwiki.objects.classes.StringClass</classType>
-      </element>
-      <order>
-        <customDisplay/>
-        <disabled>0</disabled>
-        <hint/>
-        <name>order</name>
-        <number>3</number>
-        <numberType>long</numberType>
-        <prettyName>Order</prettyName>
-        <size>30</size>
-        <unmodifiable>0</unmodifiable>
-        <validationMessage/>
-        <validationRegExp/>
-        <classType>com.xpn.xwiki.objects.classes.NumberClass</classType>
-      </order>
-      <placement>
-        <cache>0</cache>
-        <customDisplay/>
-        <defaultValue>Top center</defaultValue>
-        <disabled>0</disabled>
-        <displayType>select</displayType>
-        <freeText/>
-        <hint/>
-        <largeStorage>0</largeStorage>
-        <multiSelect>0</multiSelect>
-        <name>placement</name>
-        <number>5</number>
-        <picker>1</picker>
-        <prettyName>Placement</prettyName>
-        <relationalStorage>0</relationalStorage>
-        <separator> </separator>
-        <separators>|, </separators>
-        <size>1</size>
-        <sort/>
-        <unmodifiable>0</unmodifiable>
-        <validationMessage/>
-        <validationRegExp/>
-        <values>LEFT_START=Left start|LEFT_CENTER=Left center|LEFT_END=Left end|TOP_START=Top start|TOP_CENTER=Top center|TOP_END=Top end|RIGHT_START=Right start|RIGHT_CENTER=Right center|RIGHT_END=Right end|BOTTOM_START=Bottom start|BOTTOM_CENTER=Bottom center|BOTTOM_END=Bottom end</values>
-        <classType>com.xpn.xwiki.objects.classes.StaticListClass</classType>
-      </placement>
-      <queryParameters>
-        <customDisplay/>
-        <disabled>0</disabled>
-        <hint/>
-        <name>queryParameters</name>
-        <number>10</number>
-        <picker>1</picker>
-        <prettyName>Query parameters</prettyName>
-        <size>30</size>
-        <unmodifiable>0</unmodifiable>
-        <validationMessage/>
-        <validationRegExp/>
-        <classType>com.xpn.xwiki.objects.classes.StringClass</classType>
-      </queryParameters>
-      <reflex>
-        <customDisplay/>
-        <defaultValue>0</defaultValue>
-        <disabled>0</disabled>
-        <displayFormType>select</displayFormType>
-        <displayType/>
-        <hint/>
-        <name>reflex</name>
-        <number>7</number>
-        <prettyName>Reflex</prettyName>
-        <unmodifiable>0</unmodifiable>
-        <validationMessage/>
-        <validationRegExp/>
-        <classType>com.xpn.xwiki.objects.classes.BooleanClass</classType>
-      </reflex>
-      <targetAction>
-        <cache>0</cache>
-        <customDisplay/>
-        <defaultValue>View</defaultValue>
-        <disabled>0</disabled>
-        <displayType>select</displayType>
-        <freeText/>
-        <hint/>
-        <largeStorage>0</largeStorage>
-        <multiSelect>0</multiSelect>
-        <name>targetAction</name>
-        <number>9</number>
         <picker>1</picker>
         <prettyName>Target action</prettyName>
         <relationalStorage>0</relationalStorage>
@@ -399,7 +188,7 @@
         <unmodifiable>0</unmodifiable>
         <validationMessage/>
         <validationRegExp/>
-        <values>EDIT=Edit|VIEW=View|COMMENT=Comment|CREATE=Create</values>
+        <values>NOT_SET|EDIT|VIEW|DELETE|CREATE|ADMIN</values>
         <classType>com.xpn.xwiki.objects.classes.StaticListClass</classType>
       </targetAction>
       <targetPage>
@@ -415,7 +204,7 @@
         <largeStorage>0</largeStorage>
         <multiSelect>0</multiSelect>
         <name>targetPage</name>
-        <number>8</number>
+        <number>5</number>
         <picker>1</picker>
         <prettyName>Target page</prettyName>
         <relationalStorage>0</relationalStorage>
@@ -435,10 +224,10 @@
       <backdrop/>
     </property>
     <property type="LargeString">
-      <content>Use the Search menu to search for "users"</content>
+      <content>Select some text of your tutorial page and press Ctrl + M (Cmd + M on Mac) to annotate it. Once the annotation form is open, go to the next step.</content>
     </property>
     <property type="String">
-      <element>#adminsearchmenu</element>
+      <element>body:has(#guidedtour-tutorial-page) #xwikicontent</element>
     </property>
     <property type="Long">
       <order>1</order>
@@ -453,17 +242,17 @@
       <reflex>0</reflex>
     </property>
     <property type="String">
-      <targetAction/>
+      <targetAction>VIEW</targetAction>
     </property>
     <property type="String">
       <targetPage/>
     </property>
   </object>
   <object>
-    <name>GuidedTour.Tours.AdminSection.Managing Users</name>
-    <number>2</number>
+    <name>GuidedTour.Tours.GettingStarted.AddAnnotation</name>
+    <number>1</number>
     <className>XWiki.GuidedTour.StepClass</className>
-    <guid>07d68b44-91c1-40a4-b67a-92f672726833</guid>
+    <guid>577b959b-ca60-573a-b72f-170573dac27c</guid>
     <class>
       <name>XWiki.GuidedTour.StepClass</name>
       <customClass/>
@@ -481,7 +270,7 @@
         <displayType/>
         <hint/>
         <name>backdrop</name>
-        <number>6</number>
+        <number>3</number>
         <prettyName>Backdrop</prettyName>
         <unmodifiable>0</unmodifiable>
         <validationMessage/>
@@ -489,13 +278,13 @@
         <classType>com.xpn.xwiki.objects.classes.BooleanClass</classType>
       </backdrop>
       <content>
-        <contenttype>FullyRenderedText</contenttype>
+        <contenttype>PureText</contenttype>
         <customDisplay/>
         <disabled>0</disabled>
-        <editor>---</editor>
+        <editor>PureText</editor>
         <hint/>
         <name>content</name>
-        <number>9</number>
+        <number>1</number>
         <picker>1</picker>
         <prettyName>Content</prettyName>
         <restricted>1</restricted>
@@ -525,7 +314,7 @@
         <disabled>0</disabled>
         <hint/>
         <name>order</name>
-        <number>3</number>
+        <number>0</number>
         <numberType>long</numberType>
         <prettyName>Order</prettyName>
         <size>30</size>
@@ -537,7 +326,7 @@
       <placement>
         <cache>0</cache>
         <customDisplay/>
-        <defaultValue>Top center</defaultValue>
+        <defaultValue/>
         <disabled>0</disabled>
         <displayType>select</displayType>
         <freeText/>
@@ -545,7 +334,7 @@
         <largeStorage>0</largeStorage>
         <multiSelect>0</multiSelect>
         <name>placement</name>
-        <number>5</number>
+        <number>4</number>
         <picker>1</picker>
         <prettyName>Placement</prettyName>
         <relationalStorage>0</relationalStorage>
@@ -556,7 +345,7 @@
         <unmodifiable>0</unmodifiable>
         <validationMessage/>
         <validationRegExp/>
-        <values>LEFT_START=Left start|LEFT_CENTER=Left center|LEFT_END=Left end|TOP_START=Top start|TOP_CENTER=Top center|TOP_END=Top end|RIGHT_START=Right start|RIGHT_CENTER=Right center|RIGHT_END=Right end|BOTTOM_START=Bottom start|BOTTOM_CENTER=Bottom center|BOTTOM_END=Bottom end</values>
+        <values>BOTTOM_START|BOTTOM_CENTER|BOTTOM_END|LEFT_START|LEFT_CENTER|LEFT_END|TOP_START|TOP_CENTER|TOP_END|RIGHT_START|RIGHT_CENTER|RIGHT_END</values>
         <classType>com.xpn.xwiki.objects.classes.StaticListClass</classType>
       </placement>
       <queryParameters>
@@ -564,7 +353,7 @@
         <disabled>0</disabled>
         <hint/>
         <name>queryParameters</name>
-        <number>10</number>
+        <number>7</number>
         <picker>1</picker>
         <prettyName>Query parameters</prettyName>
         <size>30</size>
@@ -581,7 +370,7 @@
         <displayType/>
         <hint/>
         <name>reflex</name>
-        <number>7</number>
+        <number>8</number>
         <prettyName>Reflex</prettyName>
         <unmodifiable>0</unmodifiable>
         <validationMessage/>
@@ -591,7 +380,7 @@
       <targetAction>
         <cache>0</cache>
         <customDisplay/>
-        <defaultValue>View</defaultValue>
+        <defaultValue>NOT_SET</defaultValue>
         <disabled>0</disabled>
         <displayType>select</displayType>
         <freeText/>
@@ -599,7 +388,7 @@
         <largeStorage>0</largeStorage>
         <multiSelect>0</multiSelect>
         <name>targetAction</name>
-        <number>9</number>
+        <number>6</number>
         <picker>1</picker>
         <prettyName>Target action</prettyName>
         <relationalStorage>0</relationalStorage>
@@ -610,7 +399,7 @@
         <unmodifiable>0</unmodifiable>
         <validationMessage/>
         <validationRegExp/>
-        <values>EDIT=Edit|VIEW=View|COMMENT=Comment|CREATE=Create</values>
+        <values>NOT_SET|EDIT|VIEW|DELETE|CREATE|ADMIN</values>
         <classType>com.xpn.xwiki.objects.classes.StaticListClass</classType>
       </targetAction>
       <targetPage>
@@ -626,7 +415,7 @@
         <largeStorage>0</largeStorage>
         <multiSelect>0</multiSelect>
         <name>targetPage</name>
-        <number>8</number>
+        <number>5</number>
         <picker>1</picker>
         <prettyName>Target page</prettyName>
         <relationalStorage>0</relationalStorage>
@@ -643,15 +432,13 @@
       </targetPage>
     </class>
     <property type="Integer">
-      <backdrop/>
+      <backdrop>1</backdrop>
     </property>
     <property type="LargeString">
-      <content>Click on the Users tab.
-
-You can also access this item without using the search function, by clicking {{code}}Users &amp; Rights &gt; Users{{/code}} in this side menu.</content>
+      <content>Write your annotation, then continue to the next step.</content>
     </property>
     <property type="String">
-      <element>a.list-group-item[data-id="Users"]</element>
+      <element>.annotation-box-create .annotationContent</element>
     </property>
     <property type="Long">
       <order>2</order>
@@ -666,17 +453,17 @@ You can also access this item without using the search function, by clicking {{c
       <reflex>0</reflex>
     </property>
     <property type="String">
-      <targetAction/>
+      <targetAction>VIEW</targetAction>
     </property>
     <property type="String">
       <targetPage/>
     </property>
   </object>
   <object>
-    <name>GuidedTour.Tours.AdminSection.Managing Users</name>
-    <number>3</number>
+    <name>GuidedTour.Tours.GettingStarted.AddAnnotation</name>
+    <number>2</number>
     <className>XWiki.GuidedTour.StepClass</className>
-    <guid>3a28ea73-c57a-4b32-907f-12a26cc00134</guid>
+    <guid>4a22449f-b8fd-5f63-b946-0f4fcae98849</guid>
     <class>
       <name>XWiki.GuidedTour.StepClass</name>
       <customClass/>
@@ -694,7 +481,7 @@ You can also access this item without using the search function, by clicking {{c
         <displayType/>
         <hint/>
         <name>backdrop</name>
-        <number>6</number>
+        <number>3</number>
         <prettyName>Backdrop</prettyName>
         <unmodifiable>0</unmodifiable>
         <validationMessage/>
@@ -702,13 +489,13 @@ You can also access this item without using the search function, by clicking {{c
         <classType>com.xpn.xwiki.objects.classes.BooleanClass</classType>
       </backdrop>
       <content>
-        <contenttype>FullyRenderedText</contenttype>
+        <contenttype>PureText</contenttype>
         <customDisplay/>
         <disabled>0</disabled>
-        <editor>---</editor>
+        <editor>PureText</editor>
         <hint/>
         <name>content</name>
-        <number>9</number>
+        <number>1</number>
         <picker>1</picker>
         <prettyName>Content</prettyName>
         <restricted>1</restricted>
@@ -738,7 +525,7 @@ You can also access this item without using the search function, by clicking {{c
         <disabled>0</disabled>
         <hint/>
         <name>order</name>
-        <number>3</number>
+        <number>0</number>
         <numberType>long</numberType>
         <prettyName>Order</prettyName>
         <size>30</size>
@@ -750,7 +537,7 @@ You can also access this item without using the search function, by clicking {{c
       <placement>
         <cache>0</cache>
         <customDisplay/>
-        <defaultValue>Top center</defaultValue>
+        <defaultValue/>
         <disabled>0</disabled>
         <displayType>select</displayType>
         <freeText/>
@@ -758,7 +545,7 @@ You can also access this item without using the search function, by clicking {{c
         <largeStorage>0</largeStorage>
         <multiSelect>0</multiSelect>
         <name>placement</name>
-        <number>5</number>
+        <number>4</number>
         <picker>1</picker>
         <prettyName>Placement</prettyName>
         <relationalStorage>0</relationalStorage>
@@ -769,7 +556,7 @@ You can also access this item without using the search function, by clicking {{c
         <unmodifiable>0</unmodifiable>
         <validationMessage/>
         <validationRegExp/>
-        <values>LEFT_START=Left start|LEFT_CENTER=Left center|LEFT_END=Left end|TOP_START=Top start|TOP_CENTER=Top center|TOP_END=Top end|RIGHT_START=Right start|RIGHT_CENTER=Right center|RIGHT_END=Right end|BOTTOM_START=Bottom start|BOTTOM_CENTER=Bottom center|BOTTOM_END=Bottom end</values>
+        <values>BOTTOM_START|BOTTOM_CENTER|BOTTOM_END|LEFT_START|LEFT_CENTER|LEFT_END|TOP_START|TOP_CENTER|TOP_END|RIGHT_START|RIGHT_CENTER|RIGHT_END</values>
         <classType>com.xpn.xwiki.objects.classes.StaticListClass</classType>
       </placement>
       <queryParameters>
@@ -777,7 +564,7 @@ You can also access this item without using the search function, by clicking {{c
         <disabled>0</disabled>
         <hint/>
         <name>queryParameters</name>
-        <number>10</number>
+        <number>7</number>
         <picker>1</picker>
         <prettyName>Query parameters</prettyName>
         <size>30</size>
@@ -794,7 +581,7 @@ You can also access this item without using the search function, by clicking {{c
         <displayType/>
         <hint/>
         <name>reflex</name>
-        <number>7</number>
+        <number>8</number>
         <prettyName>Reflex</prettyName>
         <unmodifiable>0</unmodifiable>
         <validationMessage/>
@@ -804,7 +591,7 @@ You can also access this item without using the search function, by clicking {{c
       <targetAction>
         <cache>0</cache>
         <customDisplay/>
-        <defaultValue>View</defaultValue>
+        <defaultValue>NOT_SET</defaultValue>
         <disabled>0</disabled>
         <displayType>select</displayType>
         <freeText/>
@@ -812,7 +599,7 @@ You can also access this item without using the search function, by clicking {{c
         <largeStorage>0</largeStorage>
         <multiSelect>0</multiSelect>
         <name>targetAction</name>
-        <number>9</number>
+        <number>6</number>
         <picker>1</picker>
         <prettyName>Target action</prettyName>
         <relationalStorage>0</relationalStorage>
@@ -823,7 +610,7 @@ You can also access this item without using the search function, by clicking {{c
         <unmodifiable>0</unmodifiable>
         <validationMessage/>
         <validationRegExp/>
-        <values>EDIT=Edit|VIEW=View|COMMENT=Comment|CREATE=Create</values>
+        <values>NOT_SET|EDIT|VIEW|DELETE|CREATE|ADMIN</values>
         <classType>com.xpn.xwiki.objects.classes.StaticListClass</classType>
       </targetAction>
       <targetPage>
@@ -839,7 +626,7 @@ You can also access this item without using the search function, by clicking {{c
         <largeStorage>0</largeStorage>
         <multiSelect>0</multiSelect>
         <name>targetPage</name>
-        <number>8</number>
+        <number>5</number>
         <picker>1</picker>
         <prettyName>Target page</prettyName>
         <relationalStorage>0</relationalStorage>
@@ -856,15 +643,13 @@ You can also access this item without using the search function, by clicking {{c
       </targetPage>
     </class>
     <property type="Integer">
-      <backdrop/>
+      <backdrop>1</backdrop>
     </property>
     <property type="LargeString">
-      <content>This is the users livedata, which will list all Users who are registered on this subwiki.
-
-From here, you can visit each user's page, disable or delete users.</content>
+      <content>Click Add annotation.</content>
     </property>
     <property type="String">
-      <element>#admin-page-content</element>
+      <element>.annotation-box-create input[type="submit"], .annotation-box-create button.tool-submit</element>
     </property>
     <property type="Long">
       <order>3</order>
@@ -873,23 +658,23 @@ From here, you can visit each user's page, disable or delete users.</content>
       <placement/>
     </property>
     <property type="String">
-      <queryParameters>section=Users</queryParameters>
+      <queryParameters/>
     </property>
     <property type="Integer">
-      <reflex>0</reflex>
+      <reflex>1</reflex>
     </property>
     <property type="String">
-      <targetAction/>
+      <targetAction>VIEW</targetAction>
     </property>
     <property type="String">
       <targetPage/>
     </property>
   </object>
   <object>
-    <name>GuidedTour.Tours.AdminSection.Managing Users</name>
-    <number>4</number>
+    <name>GuidedTour.Tours.GettingStarted.AddAnnotation</name>
+    <number>3</number>
     <className>XWiki.GuidedTour.StepClass</className>
-    <guid>f7782471-8391-4f69-bd8b-cfb6f8e2bd81</guid>
+    <guid>6a4fbb11-fed4-5dd4-a0b3-7eda00d5c831</guid>
     <class>
       <name>XWiki.GuidedTour.StepClass</name>
       <customClass/>
@@ -907,7 +692,7 @@ From here, you can visit each user's page, disable or delete users.</content>
         <displayType/>
         <hint/>
         <name>backdrop</name>
-        <number>6</number>
+        <number>3</number>
         <prettyName>Backdrop</prettyName>
         <unmodifiable>0</unmodifiable>
         <validationMessage/>
@@ -915,13 +700,13 @@ From here, you can visit each user's page, disable or delete users.</content>
         <classType>com.xpn.xwiki.objects.classes.BooleanClass</classType>
       </backdrop>
       <content>
-        <contenttype>FullyRenderedText</contenttype>
+        <contenttype>PureText</contenttype>
         <customDisplay/>
         <disabled>0</disabled>
-        <editor>---</editor>
+        <editor>PureText</editor>
         <hint/>
         <name>content</name>
-        <number>9</number>
+        <number>1</number>
         <picker>1</picker>
         <prettyName>Content</prettyName>
         <restricted>1</restricted>
@@ -951,7 +736,7 @@ From here, you can visit each user's page, disable or delete users.</content>
         <disabled>0</disabled>
         <hint/>
         <name>order</name>
-        <number>3</number>
+        <number>0</number>
         <numberType>long</numberType>
         <prettyName>Order</prettyName>
         <size>30</size>
@@ -963,7 +748,7 @@ From here, you can visit each user's page, disable or delete users.</content>
       <placement>
         <cache>0</cache>
         <customDisplay/>
-        <defaultValue>Top center</defaultValue>
+        <defaultValue/>
         <disabled>0</disabled>
         <displayType>select</displayType>
         <freeText/>
@@ -971,7 +756,7 @@ From here, you can visit each user's page, disable or delete users.</content>
         <largeStorage>0</largeStorage>
         <multiSelect>0</multiSelect>
         <name>placement</name>
-        <number>5</number>
+        <number>4</number>
         <picker>1</picker>
         <prettyName>Placement</prettyName>
         <relationalStorage>0</relationalStorage>
@@ -982,7 +767,7 @@ From here, you can visit each user's page, disable or delete users.</content>
         <unmodifiable>0</unmodifiable>
         <validationMessage/>
         <validationRegExp/>
-        <values>LEFT_START=Left start|LEFT_CENTER=Left center|LEFT_END=Left end|TOP_START=Top start|TOP_CENTER=Top center|TOP_END=Top end|RIGHT_START=Right start|RIGHT_CENTER=Right center|RIGHT_END=Right end|BOTTOM_START=Bottom start|BOTTOM_CENTER=Bottom center|BOTTOM_END=Bottom end</values>
+        <values>BOTTOM_START|BOTTOM_CENTER|BOTTOM_END|LEFT_START|LEFT_CENTER|LEFT_END|TOP_START|TOP_CENTER|TOP_END|RIGHT_START|RIGHT_CENTER|RIGHT_END</values>
         <classType>com.xpn.xwiki.objects.classes.StaticListClass</classType>
       </placement>
       <queryParameters>
@@ -990,7 +775,7 @@ From here, you can visit each user's page, disable or delete users.</content>
         <disabled>0</disabled>
         <hint/>
         <name>queryParameters</name>
-        <number>10</number>
+        <number>7</number>
         <picker>1</picker>
         <prettyName>Query parameters</prettyName>
         <size>30</size>
@@ -1007,7 +792,7 @@ From here, you can visit each user's page, disable or delete users.</content>
         <displayType/>
         <hint/>
         <name>reflex</name>
-        <number>7</number>
+        <number>8</number>
         <prettyName>Reflex</prettyName>
         <unmodifiable>0</unmodifiable>
         <validationMessage/>
@@ -1017,7 +802,7 @@ From here, you can visit each user's page, disable or delete users.</content>
       <targetAction>
         <cache>0</cache>
         <customDisplay/>
-        <defaultValue>View</defaultValue>
+        <defaultValue>NOT_SET</defaultValue>
         <disabled>0</disabled>
         <displayType>select</displayType>
         <freeText/>
@@ -1025,7 +810,7 @@ From here, you can visit each user's page, disable or delete users.</content>
         <largeStorage>0</largeStorage>
         <multiSelect>0</multiSelect>
         <name>targetAction</name>
-        <number>9</number>
+        <number>6</number>
         <picker>1</picker>
         <prettyName>Target action</prettyName>
         <relationalStorage>0</relationalStorage>
@@ -1036,7 +821,7 @@ From here, you can visit each user's page, disable or delete users.</content>
         <unmodifiable>0</unmodifiable>
         <validationMessage/>
         <validationRegExp/>
-        <values>EDIT=Edit|VIEW=View|COMMENT=Comment|CREATE=Create</values>
+        <values>NOT_SET|EDIT|VIEW|DELETE|CREATE|ADMIN</values>
         <classType>com.xpn.xwiki.objects.classes.StaticListClass</classType>
       </targetAction>
       <targetPage>
@@ -1052,7 +837,7 @@ From here, you can visit each user's page, disable or delete users.</content>
         <largeStorage>0</largeStorage>
         <multiSelect>0</multiSelect>
         <name>targetPage</name>
-        <number>8</number>
+        <number>5</number>
         <picker>1</picker>
         <prettyName>Target page</prettyName>
         <relationalStorage>0</relationalStorage>
@@ -1069,13 +854,13 @@ From here, you can visit each user's page, disable or delete users.</content>
       </targetPage>
     </class>
     <property type="Integer">
-      <backdrop/>
+      <backdrop>1</backdrop>
     </property>
     <property type="LargeString">
-      <content>You can also create new users by clicking this button.</content>
+      <content>Your annotation is listed in the Comments section, below the text it annotates.</content>
     </property>
     <property type="String">
-      <element>#admin-page-content button[data-target="#createUserModal"]</element>
+      <element>#Commentstab</element>
     </property>
     <property type="Long">
       <order>4</order>
@@ -1084,23 +869,23 @@ From here, you can visit each user's page, disable or delete users.</content>
       <placement/>
     </property>
     <property type="String">
-      <queryParameters>section=Users</queryParameters>
+      <queryParameters/>
     </property>
     <property type="Integer">
       <reflex>0</reflex>
     </property>
     <property type="String">
-      <targetAction/>
+      <targetAction>VIEW</targetAction>
     </property>
     <property type="String">
       <targetPage/>
     </property>
   </object>
   <object>
-    <name>GuidedTour.Tours.AdminSection.Managing Users</name>
-    <number>5</number>
+    <name>GuidedTour.Tours.GettingStarted.AddAnnotation</name>
+    <number>4</number>
     <className>XWiki.GuidedTour.StepClass</className>
-    <guid>09e8efbe-e6e6-4b58-b3da-c9c34c529e89</guid>
+    <guid>ca8b801a-c214-5d96-8590-cb093a8866fc</guid>
     <class>
       <name>XWiki.GuidedTour.StepClass</name>
       <customClass/>
@@ -1118,7 +903,7 @@ From here, you can visit each user's page, disable or delete users.</content>
         <displayType/>
         <hint/>
         <name>backdrop</name>
-        <number>6</number>
+        <number>3</number>
         <prettyName>Backdrop</prettyName>
         <unmodifiable>0</unmodifiable>
         <validationMessage/>
@@ -1126,13 +911,13 @@ From here, you can visit each user's page, disable or delete users.</content>
         <classType>com.xpn.xwiki.objects.classes.BooleanClass</classType>
       </backdrop>
       <content>
-        <contenttype>FullyRenderedText</contenttype>
+        <contenttype>PureText</contenttype>
         <customDisplay/>
         <disabled>0</disabled>
-        <editor>---</editor>
+        <editor>PureText</editor>
         <hint/>
         <name>content</name>
-        <number>9</number>
+        <number>1</number>
         <picker>1</picker>
         <prettyName>Content</prettyName>
         <restricted>1</restricted>
@@ -1162,7 +947,7 @@ From here, you can visit each user's page, disable or delete users.</content>
         <disabled>0</disabled>
         <hint/>
         <name>order</name>
-        <number>3</number>
+        <number>0</number>
         <numberType>long</numberType>
         <prettyName>Order</prettyName>
         <size>30</size>
@@ -1174,7 +959,7 @@ From here, you can visit each user's page, disable or delete users.</content>
       <placement>
         <cache>0</cache>
         <customDisplay/>
-        <defaultValue>Top center</defaultValue>
+        <defaultValue/>
         <disabled>0</disabled>
         <displayType>select</displayType>
         <freeText/>
@@ -1182,7 +967,7 @@ From here, you can visit each user's page, disable or delete users.</content>
         <largeStorage>0</largeStorage>
         <multiSelect>0</multiSelect>
         <name>placement</name>
-        <number>5</number>
+        <number>4</number>
         <picker>1</picker>
         <prettyName>Placement</prettyName>
         <relationalStorage>0</relationalStorage>
@@ -1193,7 +978,7 @@ From here, you can visit each user's page, disable or delete users.</content>
         <unmodifiable>0</unmodifiable>
         <validationMessage/>
         <validationRegExp/>
-        <values>LEFT_START=Left start|LEFT_CENTER=Left center|LEFT_END=Left end|TOP_START=Top start|TOP_CENTER=Top center|TOP_END=Top end|RIGHT_START=Right start|RIGHT_CENTER=Right center|RIGHT_END=Right end|BOTTOM_START=Bottom start|BOTTOM_CENTER=Bottom center|BOTTOM_END=Bottom end</values>
+        <values>BOTTOM_START|BOTTOM_CENTER|BOTTOM_END|LEFT_START|LEFT_CENTER|LEFT_END|TOP_START|TOP_CENTER|TOP_END|RIGHT_START|RIGHT_CENTER|RIGHT_END</values>
         <classType>com.xpn.xwiki.objects.classes.StaticListClass</classType>
       </placement>
       <queryParameters>
@@ -1201,7 +986,7 @@ From here, you can visit each user's page, disable or delete users.</content>
         <disabled>0</disabled>
         <hint/>
         <name>queryParameters</name>
-        <number>10</number>
+        <number>7</number>
         <picker>1</picker>
         <prettyName>Query parameters</prettyName>
         <size>30</size>
@@ -1218,7 +1003,7 @@ From here, you can visit each user's page, disable or delete users.</content>
         <displayType/>
         <hint/>
         <name>reflex</name>
-        <number>7</number>
+        <number>8</number>
         <prettyName>Reflex</prettyName>
         <unmodifiable>0</unmodifiable>
         <validationMessage/>
@@ -1228,7 +1013,7 @@ From here, you can visit each user's page, disable or delete users.</content>
       <targetAction>
         <cache>0</cache>
         <customDisplay/>
-        <defaultValue>View</defaultValue>
+        <defaultValue>NOT_SET</defaultValue>
         <disabled>0</disabled>
         <displayType>select</displayType>
         <freeText/>
@@ -1236,7 +1021,7 @@ From here, you can visit each user's page, disable or delete users.</content>
         <largeStorage>0</largeStorage>
         <multiSelect>0</multiSelect>
         <name>targetAction</name>
-        <number>9</number>
+        <number>6</number>
         <picker>1</picker>
         <prettyName>Target action</prettyName>
         <relationalStorage>0</relationalStorage>
@@ -1247,7 +1032,7 @@ From here, you can visit each user's page, disable or delete users.</content>
         <unmodifiable>0</unmodifiable>
         <validationMessage/>
         <validationRegExp/>
-        <values>EDIT=Edit|VIEW=View|COMMENT=Comment|CREATE=Create</values>
+        <values>NOT_SET|EDIT|VIEW|DELETE|CREATE|ADMIN</values>
         <classType>com.xpn.xwiki.objects.classes.StaticListClass</classType>
       </targetAction>
       <targetPage>
@@ -1263,7 +1048,429 @@ From here, you can visit each user's page, disable or delete users.</content>
         <largeStorage>0</largeStorage>
         <multiSelect>0</multiSelect>
         <name>targetPage</name>
+        <number>5</number>
+        <picker>1</picker>
+        <prettyName>Target page</prettyName>
+        <relationalStorage>0</relationalStorage>
+        <separator> </separator>
+        <separators/>
+        <size>1</size>
+        <sort/>
+        <sql/>
+        <unmodifiable>0</unmodifiable>
+        <validationMessage/>
+        <validationRegExp/>
+        <valueField/>
+        <classType>com.xpn.xwiki.objects.classes.PageClass</classType>
+      </targetPage>
+    </class>
+    <property type="Integer">
+      <backdrop>1</backdrop>
+    </property>
+    <property type="LargeString">
+      <content>Click the quoted text above your annotation to go back to the annotated text.</content>
+    </property>
+    <property type="String">
+      <element>#Commentspane .annotatedText</element>
+    </property>
+    <property type="Long">
+      <order>5</order>
+    </property>
+    <property type="String">
+      <placement/>
+    </property>
+    <property type="String">
+      <queryParameters/>
+    </property>
+    <property type="Integer">
+      <reflex>1</reflex>
+    </property>
+    <property type="String">
+      <targetAction>VIEW</targetAction>
+    </property>
+    <property type="String">
+      <targetPage/>
+    </property>
+  </object>
+  <object>
+    <name>GuidedTour.Tours.GettingStarted.AddAnnotation</name>
+    <number>5</number>
+    <className>XWiki.GuidedTour.StepClass</className>
+    <guid>4f92887e-ad91-5991-bc81-a977ec6cda7b</guid>
+    <class>
+      <name>XWiki.GuidedTour.StepClass</name>
+      <customClass/>
+      <customMapping/>
+      <defaultViewSheet/>
+      <defaultEditSheet/>
+      <defaultWeb/>
+      <nameField/>
+      <validationScript/>
+      <backdrop>
+        <customDisplay/>
+        <defaultValue/>
+        <disabled>0</disabled>
+        <displayFormType>select</displayFormType>
+        <displayType/>
+        <hint/>
+        <name>backdrop</name>
+        <number>3</number>
+        <prettyName>Backdrop</prettyName>
+        <unmodifiable>0</unmodifiable>
+        <validationMessage/>
+        <validationRegExp/>
+        <classType>com.xpn.xwiki.objects.classes.BooleanClass</classType>
+      </backdrop>
+      <content>
+        <contenttype>PureText</contenttype>
+        <customDisplay/>
+        <disabled>0</disabled>
+        <editor>PureText</editor>
+        <hint/>
+        <name>content</name>
+        <number>1</number>
+        <picker>1</picker>
+        <prettyName>Content</prettyName>
+        <restricted>1</restricted>
+        <rows>5</rows>
+        <size>40</size>
+        <unmodifiable>0</unmodifiable>
+        <validationMessage/>
+        <validationRegExp/>
+        <classType>com.xpn.xwiki.objects.classes.TextAreaClass</classType>
+      </content>
+      <element>
+        <customDisplay/>
+        <disabled>0</disabled>
+        <hint/>
+        <name>element</name>
+        <number>2</number>
+        <picker>1</picker>
+        <prettyName>Element</prettyName>
+        <size>30</size>
+        <unmodifiable>0</unmodifiable>
+        <validationMessage/>
+        <validationRegExp/>
+        <classType>com.xpn.xwiki.objects.classes.StringClass</classType>
+      </element>
+      <order>
+        <customDisplay/>
+        <disabled>0</disabled>
+        <hint/>
+        <name>order</name>
+        <number>0</number>
+        <numberType>long</numberType>
+        <prettyName>Order</prettyName>
+        <size>30</size>
+        <unmodifiable>0</unmodifiable>
+        <validationMessage/>
+        <validationRegExp/>
+        <classType>com.xpn.xwiki.objects.classes.NumberClass</classType>
+      </order>
+      <placement>
+        <cache>0</cache>
+        <customDisplay/>
+        <defaultValue/>
+        <disabled>0</disabled>
+        <displayType>select</displayType>
+        <freeText/>
+        <hint/>
+        <largeStorage>0</largeStorage>
+        <multiSelect>0</multiSelect>
+        <name>placement</name>
+        <number>4</number>
+        <picker>1</picker>
+        <prettyName>Placement</prettyName>
+        <relationalStorage>0</relationalStorage>
+        <separator> </separator>
+        <separators>|, </separators>
+        <size>1</size>
+        <sort/>
+        <unmodifiable>0</unmodifiable>
+        <validationMessage/>
+        <validationRegExp/>
+        <values>BOTTOM_START|BOTTOM_CENTER|BOTTOM_END|LEFT_START|LEFT_CENTER|LEFT_END|TOP_START|TOP_CENTER|TOP_END|RIGHT_START|RIGHT_CENTER|RIGHT_END</values>
+        <classType>com.xpn.xwiki.objects.classes.StaticListClass</classType>
+      </placement>
+      <queryParameters>
+        <customDisplay/>
+        <disabled>0</disabled>
+        <hint/>
+        <name>queryParameters</name>
+        <number>7</number>
+        <picker>1</picker>
+        <prettyName>Query parameters</prettyName>
+        <size>30</size>
+        <unmodifiable>0</unmodifiable>
+        <validationMessage/>
+        <validationRegExp/>
+        <classType>com.xpn.xwiki.objects.classes.StringClass</classType>
+      </queryParameters>
+      <reflex>
+        <customDisplay/>
+        <defaultValue>0</defaultValue>
+        <disabled>0</disabled>
+        <displayFormType>select</displayFormType>
+        <displayType/>
+        <hint/>
+        <name>reflex</name>
         <number>8</number>
+        <prettyName>Reflex</prettyName>
+        <unmodifiable>0</unmodifiable>
+        <validationMessage/>
+        <validationRegExp/>
+        <classType>com.xpn.xwiki.objects.classes.BooleanClass</classType>
+      </reflex>
+      <targetAction>
+        <cache>0</cache>
+        <customDisplay/>
+        <defaultValue>NOT_SET</defaultValue>
+        <disabled>0</disabled>
+        <displayType>select</displayType>
+        <freeText/>
+        <hint/>
+        <largeStorage>0</largeStorage>
+        <multiSelect>0</multiSelect>
+        <name>targetAction</name>
+        <number>6</number>
+        <picker>1</picker>
+        <prettyName>Target action</prettyName>
+        <relationalStorage>0</relationalStorage>
+        <separator> </separator>
+        <separators>|, </separators>
+        <size>1</size>
+        <sort/>
+        <unmodifiable>0</unmodifiable>
+        <validationMessage/>
+        <validationRegExp/>
+        <values>NOT_SET|EDIT|VIEW|DELETE|CREATE|ADMIN</values>
+        <classType>com.xpn.xwiki.objects.classes.StaticListClass</classType>
+      </targetAction>
+      <targetPage>
+        <cache>0</cache>
+        <classname/>
+        <customDisplay/>
+        <defaultValue/>
+        <disabled>0</disabled>
+        <displayType>input</displayType>
+        <freeText>allowed</freeText>
+        <hint/>
+        <idField>doc.fullName</idField>
+        <largeStorage>0</largeStorage>
+        <multiSelect>0</multiSelect>
+        <name>targetPage</name>
+        <number>5</number>
+        <picker>1</picker>
+        <prettyName>Target page</prettyName>
+        <relationalStorage>0</relationalStorage>
+        <separator> </separator>
+        <separators/>
+        <size>1</size>
+        <sort/>
+        <sql/>
+        <unmodifiable>0</unmodifiable>
+        <validationMessage/>
+        <validationRegExp/>
+        <valueField/>
+        <classType>com.xpn.xwiki.objects.classes.PageClass</classType>
+      </targetPage>
+    </class>
+    <property type="Integer">
+      <backdrop>1</backdrop>
+    </property>
+    <property type="LargeString">
+      <content>Well done, you added your first annotation!</content>
+    </property>
+    <property type="String">
+      <element/>
+    </property>
+    <property type="Long">
+      <order>6</order>
+    </property>
+    <property type="String">
+      <placement/>
+    </property>
+    <property type="String">
+      <queryParameters/>
+    </property>
+    <property type="Integer">
+      <reflex>0</reflex>
+    </property>
+    <property type="String">
+      <targetAction>VIEW</targetAction>
+    </property>
+    <property type="String">
+      <targetPage/>
+    </property>
+  </object>
+  <object>
+    <name>GuidedTour.Tours.GettingStarted.AddAnnotation</name>
+    <number>6</number>
+    <className>XWiki.GuidedTour.StepClass</className>
+    <guid>21ab6fc4-0861-4f12-81a1-ac4588237fb2</guid>
+    <class>
+      <name>XWiki.GuidedTour.StepClass</name>
+      <customClass/>
+      <customMapping/>
+      <defaultViewSheet/>
+      <defaultEditSheet/>
+      <defaultWeb/>
+      <nameField/>
+      <validationScript/>
+      <backdrop>
+        <customDisplay/>
+        <defaultValue/>
+        <disabled>0</disabled>
+        <displayFormType>select</displayFormType>
+        <displayType/>
+        <hint/>
+        <name>backdrop</name>
+        <number>3</number>
+        <prettyName>Backdrop</prettyName>
+        <unmodifiable>0</unmodifiable>
+        <validationMessage/>
+        <validationRegExp/>
+        <classType>com.xpn.xwiki.objects.classes.BooleanClass</classType>
+      </backdrop>
+      <content>
+        <contenttype>PureText</contenttype>
+        <customDisplay/>
+        <disabled>0</disabled>
+        <editor>PureText</editor>
+        <hint/>
+        <name>content</name>
+        <number>1</number>
+        <picker>1</picker>
+        <prettyName>Content</prettyName>
+        <restricted>1</restricted>
+        <rows>5</rows>
+        <size>40</size>
+        <unmodifiable>0</unmodifiable>
+        <validationMessage/>
+        <validationRegExp/>
+        <classType>com.xpn.xwiki.objects.classes.TextAreaClass</classType>
+      </content>
+      <element>
+        <customDisplay/>
+        <disabled>0</disabled>
+        <hint/>
+        <name>element</name>
+        <number>2</number>
+        <picker>1</picker>
+        <prettyName>Element</prettyName>
+        <size>30</size>
+        <unmodifiable>0</unmodifiable>
+        <validationMessage/>
+        <validationRegExp/>
+        <classType>com.xpn.xwiki.objects.classes.StringClass</classType>
+      </element>
+      <order>
+        <customDisplay/>
+        <disabled>0</disabled>
+        <hint/>
+        <name>order</name>
+        <number>0</number>
+        <numberType>long</numberType>
+        <prettyName>Order</prettyName>
+        <size>30</size>
+        <unmodifiable>0</unmodifiable>
+        <validationMessage/>
+        <validationRegExp/>
+        <classType>com.xpn.xwiki.objects.classes.NumberClass</classType>
+      </order>
+      <placement>
+        <cache>0</cache>
+        <customDisplay/>
+        <defaultValue/>
+        <disabled>0</disabled>
+        <displayType>select</displayType>
+        <freeText/>
+        <hint/>
+        <largeStorage>0</largeStorage>
+        <multiSelect>0</multiSelect>
+        <name>placement</name>
+        <number>4</number>
+        <picker>1</picker>
+        <prettyName>Placement</prettyName>
+        <relationalStorage>0</relationalStorage>
+        <separator> </separator>
+        <separators>|, </separators>
+        <size>1</size>
+        <sort/>
+        <unmodifiable>0</unmodifiable>
+        <validationMessage/>
+        <validationRegExp/>
+        <values>BOTTOM_START|BOTTOM_CENTER|BOTTOM_END|LEFT_START|LEFT_CENTER|LEFT_END|TOP_START|TOP_CENTER|TOP_END|RIGHT_START|RIGHT_CENTER|RIGHT_END</values>
+        <classType>com.xpn.xwiki.objects.classes.StaticListClass</classType>
+      </placement>
+      <queryParameters>
+        <customDisplay/>
+        <disabled>0</disabled>
+        <hint/>
+        <name>queryParameters</name>
+        <number>7</number>
+        <picker>1</picker>
+        <prettyName>Query parameters</prettyName>
+        <size>30</size>
+        <unmodifiable>0</unmodifiable>
+        <validationMessage/>
+        <validationRegExp/>
+        <classType>com.xpn.xwiki.objects.classes.StringClass</classType>
+      </queryParameters>
+      <reflex>
+        <customDisplay/>
+        <defaultValue>0</defaultValue>
+        <disabled>0</disabled>
+        <displayFormType>select</displayFormType>
+        <displayType/>
+        <hint/>
+        <name>reflex</name>
+        <number>8</number>
+        <prettyName>Reflex</prettyName>
+        <unmodifiable>0</unmodifiable>
+        <validationMessage/>
+        <validationRegExp/>
+        <classType>com.xpn.xwiki.objects.classes.BooleanClass</classType>
+      </reflex>
+      <targetAction>
+        <cache>0</cache>
+        <customDisplay/>
+        <defaultValue>NOT_SET</defaultValue>
+        <disabled>0</disabled>
+        <displayType>select</displayType>
+        <freeText/>
+        <hint/>
+        <largeStorage>0</largeStorage>
+        <multiSelect>0</multiSelect>
+        <name>targetAction</name>
+        <number>6</number>
+        <picker>1</picker>
+        <prettyName>Target action</prettyName>
+        <relationalStorage>0</relationalStorage>
+        <separator> </separator>
+        <separators>|, </separators>
+        <size>1</size>
+        <sort/>
+        <unmodifiable>0</unmodifiable>
+        <validationMessage/>
+        <validationRegExp/>
+        <values>NOT_SET|EDIT|VIEW|DELETE|CREATE|ADMIN</values>
+        <classType>com.xpn.xwiki.objects.classes.StaticListClass</classType>
+      </targetAction>
+      <targetPage>
+        <cache>0</cache>
+        <classname/>
+        <customDisplay/>
+        <defaultValue/>
+        <disabled>0</disabled>
+        <displayType>input</displayType>
+        <freeText>allowed</freeText>
+        <hint/>
+        <idField>doc.fullName</idField>
+        <largeStorage>0</largeStorage>
+        <multiSelect>0</multiSelect>
+        <name>targetPage</name>
+        <number>5</number>
         <picker>1</picker>
         <prettyName>Target page</prettyName>
         <relationalStorage>0</relationalStorage>
@@ -1283,35 +1490,35 @@ From here, you can visit each user's page, disable or delete users.</content>
       <backdrop/>
     </property>
     <property type="LargeString">
-      <content>All done!</content>
+      <content>In this task, you annotate some text of the tutorial page you created in the "Create a page" task. If another page is open, go to your tutorial page first, then continue to the next step.</content>
     </property>
     <property type="String">
       <element/>
     </property>
     <property type="Long">
-      <order>5</order>
+      <order>0</order>
     </property>
     <property type="String">
       <placement/>
     </property>
     <property type="String">
-      <queryParameters>section=Users</queryParameters>
+      <queryParameters/>
     </property>
     <property type="Integer">
       <reflex>0</reflex>
     </property>
     <property type="String">
-      <targetAction/>
+      <targetAction>VIEW</targetAction>
     </property>
     <property type="String">
       <targetPage/>
     </property>
   </object>
   <object>
-    <name>GuidedTour.Tours.AdminSection.Managing Users</name>
+    <name>GuidedTour.Tours.GettingStarted.AddAnnotation</name>
     <number>0</number>
     <className>XWiki.GuidedTour.TaskClass</className>
-    <guid>dbe74966-13f4-446d-9500-24a2b20cf43f</guid>
+    <guid>00c57d75-a621-5215-bc78-2267418b2e14</guid>
     <class>
       <name>XWiki.GuidedTour.TaskClass</name>
       <customClass/>
@@ -1391,16 +1598,16 @@ From here, you can visit each user's page, disable or delete users.</content>
       </title>
     </class>
     <property type="String">
-      <dependsOn/>
+      <dependsOn>CreatePage</dependsOn>
     </property>
     <property type="Boolean">
       <isActive>true</isActive>
     </property>
     <property type="Long">
-      <order>1</order>
+      <order>3</order>
     </property>
     <property type="String">
-      <title>Managing Users</title>
+      <title>Add an annotation</title>
     </property>
   </object>
 </xwikidoc>
