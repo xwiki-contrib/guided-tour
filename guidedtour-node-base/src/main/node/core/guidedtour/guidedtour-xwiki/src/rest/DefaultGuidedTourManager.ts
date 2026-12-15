@@ -227,12 +227,14 @@ export class DefaultGuidedTourManager implements GuidedTourManager {
   }
 
   /**
-   * Skip all the TODO tasks of a tour, keeping the ones already done or skipped. The new status is saved at once,
-   * for all the tasks.
+   * Skip all the TODO tasks of a tour, keeping the ones already done or skipped, and stop starting the next tasks of
+   * the tour automatically. The new status is saved at once, for all the tasks.
    * @param tourId - The id of the tour to skip.
    * @since 0.2
    */
   async skipTour(tourId: string): Promise<void> {
+    // Skipping an entire tour stops starting its next tasks automatically, like skipping one of its tasks.
+    await this.disableCallToAction(tourId);
     // Only skip the tasks left to do, keep the ones already done or skipped.
     await this.setTourTasksStatus(
       tourId,
