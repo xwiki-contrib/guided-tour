@@ -36,7 +36,127 @@
   <minorEdit>false</minorEdit>
   <syntaxId>plain/1.0</syntaxId>
   <hidden>true</hidden>
-  <content>### Missing: guidedtour.gettingStarted.template.name=
-### Missing: guidedtour.gettingStarted.template.description=
+  <content>## Classes
+
+admin.guidedtour.description=Espace d'administration pour l'application de visite guidée
+GuidedTour.Code.ConfigurationClass_usefulLinks=Liens utiles
+GuidedTour.Code.ConfigurationClass_usefulLinks.hint=Liens affichés dans le widget de visite guidée. Chaque URL doit être ajoutée sur une ligne distincte
+GuidedTour.Code.ConfigurationClass_defaultSpace=Espace par défaut
+GuidedTour.Code.ConfigurationClass_defaultSpace.hint=Configurer l'espace cible où les actions sont effectuées
+XWiki.GuidedTour.StepClass_order=Ordre
+XWiki.GuidedTour.StepClass_order_hint=Ordre de cette étape dans la tâche.
+XWiki.GuidedTour.StepClass_element=Élément mis en évidence
+XWiki.GuidedTour.StepClass_element_hint=Sélecteur CSS de l'élément à mettre en évidence. Laisser vide pour centrer l'étape sur l'écran.
+XWiki.GuidedTour.StepClass_content=Contenu
+XWiki.GuidedTour.StepClass_content_hint=Le contenu à afficher pour cette étape.
+XWiki.GuidedTour.StepClass_placement=Placement
+XWiki.GuidedTour.StepClass_placement_hint=Où le popup est affiché par rapport à l'élément surligné, s'il y a de la place. Nécessite un élément surligné.
+### Missing: XWiki.GuidedTour.StepClass_placement_BOTTOM_START=Bottom start
+### Missing: XWiki.GuidedTour.StepClass_placement_BOTTOM_CENTER=Bottom center
+### Missing: XWiki.GuidedTour.StepClass_placement_BOTTOM_END=Bottom end
+### Missing: XWiki.GuidedTour.StepClass_placement_LEFT_START=Left start
+### Missing: XWiki.GuidedTour.StepClass_placement_LEFT_CENTER=Left center
+### Missing: XWiki.GuidedTour.StepClass_placement_LEFT_END=Left end
+### Missing: XWiki.GuidedTour.StepClass_placement_TOP_START=Top start
+### Missing: XWiki.GuidedTour.StepClass_placement_TOP_CENTER=Top center
+### Missing: XWiki.GuidedTour.StepClass_placement_TOP_END=Top end
+### Missing: XWiki.GuidedTour.StepClass_placement_RIGHT_START=Right start
+### Missing: XWiki.GuidedTour.StepClass_placement_RIGHT_CENTER=Right center
+### Missing: XWiki.GuidedTour.StepClass_placement_RIGHT_END=Right end
+### Missing: XWiki.GuidedTour.StepClass_backdrop=Backdrop
+### Missing: XWiki.GuidedTour.StepClass_backdrop_hint=Dims the page around the highlighted element, and ends the task when the user clicks outside of it. Without backdrop, the rest of the page stays usable during the step, for the menus and dialogs that the step asks to use.
+### Missing: XWiki.GuidedTour.StepClass_reflex=Reflex
+### Missing: XWiki.GuidedTour.StepClass_reflex_hint=Clicking the element moves to the next step, without automatically redirecting to the next step's page. Requires a highlighted element.
+### Missing: XWiki.GuidedTour.StepClass_targetPage=Target page
+### Missing: XWiki.GuidedTour.StepClass_targetPage_hint=The page on which the step should be displayed. If left empty, the current page will be used.
+### Missing: XWiki.GuidedTour.StepClass_targetAction=Target action
+### Missing: XWiki.GuidedTour.StepClass_targetAction_hint=The expected action on the page targeted by this step.
+### Missing: XWiki.GuidedTour.StepClass_targetAction_NOT_SET=Not Set
+### Missing: XWiki.GuidedTour.StepClass_targetAction_VIEW=View
+### Missing: XWiki.GuidedTour.StepClass_targetAction_EDIT=Edit
+### Missing: XWiki.GuidedTour.StepClass_targetAction_CREATE=Create
+### Missing: XWiki.GuidedTour.StepClass_targetAction_ADMIN=Admin
+### Missing: XWiki.GuidedTour.StepClass_targetAction_DELETE=Delete
+### Missing: XWiki.GuidedTour.StepClass_queryParameters=Query parameters
+### Missing: XWiki.GuidedTour.StepClass_queryParameters_hint=Query parameters to append to the URL when navigating to the target page. You can also include a URI fragment at the end (e.g.: "?rev=1.0#History")
+### Missing: XWiki.GuidedTour.TourClass_title=Title
+### Missing: XWiki.GuidedTour.TourClass_title_hint=The tour title that will be displayed in the widget.
+### Missing: XWiki.GuidedTour.TourClass_description=Description
+### Missing: XWiki.GuidedTour.TourClass_description_hint=Description of the tour.
+### Missing: XWiki.GuidedTour.TourClass_isActive=Is active
+### Missing: XWiki.GuidedTour.TourClass_isActive_hint=Select if the tour should be active or not. A disabled tour will not be displayed in the guided tours widget.
+### Missing: XWiki.GuidedTour.TaskClass_title=Title
+### Missing: XWiki.GuidedTour.TaskClass_title_hint=The title of the task. It will be displayed in the widget.
+### Missing: XWiki.GuidedTour.TaskClass_order=Order
+### Missing: XWiki.GuidedTour.TaskClass_order_hint=Order of this task in the tour.
+### Missing: XWiki.GuidedTour.TaskClass_dependsOn=Depends on
+### Missing: XWiki.GuidedTour.TaskClass_dependsOn_hint=The tasks that need to be finished before beginning this one.
+### Missing: XWiki.GuidedTour.TaskClass_isActive=Is active
+### Missing: XWiki.GuidedTour.TaskClass_isActive_hint=Marks the task as active or not.
+
+## Livedata tables
+
+### Missing: guidedtour.tours.livedata.doc.title=Title
+### Missing: guidedtour.tours.livedata.title=Title
+### Missing: guidedtour.tours.livedata.isActive=Is active
+### Missing: guidedtour.tours.livedata._actions=Actions
+### Missing: guidedtour.tours.livedata._actions.delete.hint=Delete tour
+### Missing: guidedtour.tours.livedata._actions.edit.hint=Edit tour
+### Missing: guidedtour.tours.livedata._actions.view.hint=View tour
+### Missing: guidedtour.tour.tasks.livedata.title=Title
+### Missing: guidedtour.tour.tasks.livedata.order=Order
+### Missing: guidedtour.tour.tasks.livedata.steps=Steps
+### Missing: guidedtour.tour.tasks.livedata._actions=Actions
+### Missing: guidedtour.tour.tasks.livedata._actions.delete.hint=Delete task
+
+## Sheets
+
+### Missing: guidedtour.tours.sheet.tasks.header=Tasks
+### Missing: guidedtour.tours.sheet.tasks.button.add=Add task
+### Missing: guidedtour.tasks.sheet.title.properties=Properties
+### Missing: guidedtour.tasks.sheet.title.steps=Steps
+### Missing: guidedtour.tasks.sheet.steps.delete=Delete
+### Missing: guidedtour.tasks.sheet.steps.button.add=Add step
+### Missing: guidedtour.tasks.sheet.step.notification.inProgress=Creating step...
+### Missing: guidedtour.tasks.sheet.step.notification.done=Done
+### Missing: guidedtour.tasks.sheet.step.notification.error=Error creating task step.
+### Missing: guidedtour.tasks.sheet.step.title.generic=Step #{0}
+### Missing: guidedtour.tasks.sheet.step.title.sidebar.screenReaderDescription=Step {0} in sidebar, with description: "{1}"
+### Missing: guidedtour.tasks.sheet.steps.keyboardHints.edit=You can navigate the steps by focusing the sidebar and pressing the arrow keys. Press Alt+Shift+N or Alt+Shift+A to add a new step, Alt+Shift+D or Alt+Shift+Delete to remove the currently selected step, and Alt+Shift+ArrowUp/Alt+Shift+ArrowDown to move the currently selected step.
+### Missing: guidedtour.tasks.sheet.steps.keyboardHints=You can navigate the steps by focusing the sidebar and pressing the arrow keys.
+### Missing: guidedtour.tasks.sheet.steps.noStepsWarning=Tasks with 0 steps will be hidden in the Guided Tour widget.
+## Modals
+
+### Missing: guidedtour.modal.task.delete.title=Delete task
+### Missing: guidedtour.modal.task.delete.error=There was an error while attempting to delete the task!
+### Missing: guidedtour.modal.task.delete.done=Task successfully deleted!
+### Missing: guidedtour.modal.task.delete.inProgress=Deleting task and all its steps...
+### Missing: guidedtour.modal.task.delete.message=You are about to delete task &lt;{0}&gt; and all associated steps!
+### Missing: guidedtour.modal.task.delete.standardMessage=This action will delete the task and all associated steps!
+### Missing: guidedtour.modal.task.close.label=Close
+### Missing: guidedtour.modal.task.add.title.placeholder=Enter task title
+### Missing: guidedtour.modal.task.add.title=Add task
+### Missing: guidedtour.modal.task.add.done=Task successfully created!
+### Missing: guidedtour.modal.task.add.error=Failed to create task: [{0}]
+### Missing: guidedtour.modal.task.add.inProgress=Creating new task...
+
+## Home page
+
+### Missing: guidedTour.extension.title=Guided Tour
+### Missing: guidedtour.home.howItWorks.title=How guided tours work
+### Missing: guidedtour.home.howItWorks.intro=Walk new users through key pages with on-screen tips. A tour holds tasks, and each task holds the steps shown on the page.
+### Missing: guidedtour.home.create.button=Create Tour
+### Missing: guidedtour.home.create.buttonTitle=Create a new tour
+### Missing: guidedtour.home.manage.button=View Tours
+### Missing: guidedtour.home.manage.buttonTitle.rights.true=List, edit, or delete tours.
+### Missing: guidedtour.home.manage.buttonTitle.rights.false=View available tours.
+### Missing: guidedtour.home.manage.helper.activeCount={0,choice,0#No active tours yet.|1#1 active tour.|1&lt;{0} active tours.}
+### Missing: guidedtour.home.manage.helper.noneWithDisabled=No active tours yet. Disabled tours are still listed under Manage Tours.
+### Missing: guidedtour.home.howItWorks.manage.rights.true=Open {0}Manage Tours{1} to view, edit, or delete a tour.
+### Missing: guidedtour.home.howItWorks.manage.rights.false=Open {0}Manage Tours{1} to view a tour.
+### Missing: guidedtour.home.howItWorks.sample=New here? Run the {0}Getting Started tour{1}, then adapt it for your wiki.
+### Missing: guidedtour.home.docs.rights.true=The {0}Guided Tour documentation{1} explains how to point steps at pages and page elements, and bundle them into tasks.
+### Missing: guidedtour.home.docs.rights.false=Check the {0}Guided Tour documentation{1} for more information.
+### Missing: guidedtour.home.docs.linkAria1Label=Guided Tour documentation (opens in a new tab)
 </content>
 </xwikidoc>
