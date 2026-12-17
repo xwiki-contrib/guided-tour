@@ -36,7 +36,7 @@ catalog:
   tippy.js: 6.3.7
   typescript: 5.9.3
   u-node: 0.0.8
-  vite: 8.3.4
+  vite: 8.4.3
   vite-plugin-css-injected-by-js: 5.0.2
   vite-plugin-dts: 4.5.4
   vitest: 5.0.5
@@ -53,6 +53,9 @@ ignoredBuiltDependencies:
   - unrs-resolver
 onlyBuiltDependencies:
   - nx
+overrides:
+  ## @xwiki/platform-tool-viteconfig pins vite 8.3.4, affected by GHSA-p4f5-76q4-ffq7 (fixed in 8.3.7).
+  '@xwiki/platform-tool-viteconfig>vite': 'catalog:'
 patchedDependencies:
   ## Can be removed once moving to a 18.4.0+ xwiki platform version
   '@xwiki/platform-tool-eslintconfig@18.3.0': patches/@xwiki__platform-tool-eslintconfig@18.3.0.patch
