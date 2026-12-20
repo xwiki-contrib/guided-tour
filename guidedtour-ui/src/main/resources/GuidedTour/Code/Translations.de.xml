@@ -1,0 +1,162 @@
+<?xml version="1.1" encoding="UTF-8"?>
+
+<!--
+ * See the NOTICE file distributed with this work for additional
+ * information regarding copyright ownership.
+ *
+ * This is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU Lesser General Public License as
+ * published by the Free Software Foundation; either version 2.1 of
+ * the License, or (at your option) any later version.
+ *
+ * This software is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+ * Lesser General Public License for more details.
+ *
+ * You should have received a copy of the GNU Lesser General Public
+ * License along with this software; if not, write to the Free
+ * Software Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA
+ * 02110-1301 USA, or see the FSF site: http://www.fsf.org.
+-->
+
+<xwikidoc version="1.7" reference="GuidedTour.Code.Translations" locale="de">
+  <web>GuidedTour.Code</web>
+  <name>Translations</name>
+  <language>de</language>
+  <defaultLanguage>en</defaultLanguage>
+  <translation>1</translation>
+  <creator>xwiki:XWiki.Admin</creator>
+  <parent>WebHome</parent>
+  <author>xwiki:XWiki.Admin</author>
+  <contentAuthor>xwiki:XWiki.Admin</contentAuthor>
+  <version>1.1</version>
+  <title>Translations</title>
+  <comment/>
+  <minorEdit>false</minorEdit>
+  <syntaxId>plain/1.0</syntaxId>
+  <hidden>true</hidden>
+  <content>## Classes
+
+### Missing: admin.guidedtour.description=
+### Missing: GuidedTour.Code.ConfigurationClass_usefulLinks=
+### Missing: GuidedTour.Code.ConfigurationClass_usefulLinks.hint=
+### Missing: GuidedTour.Code.ConfigurationClass_defaultSpace=
+### Missing: GuidedTour.Code.ConfigurationClass_defaultSpace.hint=
+### Missing: XWiki.GuidedTour.StepClass_order=
+### Missing: XWiki.GuidedTour.StepClass_order_hint=
+### Missing: XWiki.GuidedTour.StepClass_element=
+### Missing: XWiki.GuidedTour.StepClass_element_hint=
+### Missing: XWiki.GuidedTour.StepClass_content=
+### Missing: XWiki.GuidedTour.StepClass_content_hint=
+### Missing: XWiki.GuidedTour.StepClass_placement=
+### Missing: XWiki.GuidedTour.StepClass_placement_hint=
+### Missing: XWiki.GuidedTour.StepClass_placement_BOTTOM_START=
+### Missing: XWiki.GuidedTour.StepClass_placement_BOTTOM_CENTER=
+### Missing: XWiki.GuidedTour.StepClass_placement_BOTTOM_END=
+### Missing: XWiki.GuidedTour.StepClass_placement_LEFT_START=
+### Missing: XWiki.GuidedTour.StepClass_placement_LEFT_CENTER=
+### Missing: XWiki.GuidedTour.StepClass_placement_LEFT_END=
+### Missing: XWiki.GuidedTour.StepClass_placement_TOP_START=
+### Missing: XWiki.GuidedTour.StepClass_placement_TOP_CENTER=
+### Missing: XWiki.GuidedTour.StepClass_placement_TOP_END=
+### Missing: XWiki.GuidedTour.StepClass_placement_RIGHT_START=
+### Missing: XWiki.GuidedTour.StepClass_placement_RIGHT_CENTER=
+### Missing: XWiki.GuidedTour.StepClass_placement_RIGHT_END=
+### Missing: XWiki.GuidedTour.StepClass_backdrop=
+### Missing: XWiki.GuidedTour.StepClass_backdrop_hint=
+### Missing: XWiki.GuidedTour.StepClass_reflex=
+### Missing: XWiki.GuidedTour.StepClass_reflex_hint=
+### Missing: XWiki.GuidedTour.StepClass_targetPage=
+### Missing: XWiki.GuidedTour.StepClass_targetPage_hint=
+### Missing: XWiki.GuidedTour.StepClass_targetAction=
+### Missing: XWiki.GuidedTour.StepClass_targetAction_hint=
+### Missing: XWiki.GuidedTour.StepClass_targetAction_NOT_SET=
+### Missing: XWiki.GuidedTour.StepClass_targetAction_VIEW=
+### Missing: XWiki.GuidedTour.StepClass_targetAction_EDIT=
+### Missing: XWiki.GuidedTour.StepClass_targetAction_CREATE=
+### Missing: XWiki.GuidedTour.StepClass_targetAction_ADMIN=
+### Missing: XWiki.GuidedTour.StepClass_targetAction_DELETE=
+### Missing: XWiki.GuidedTour.StepClass_queryParameters=
+### Missing: XWiki.GuidedTour.StepClass_queryParameters_hint=
+### Missing: XWiki.GuidedTour.TourClass_title=
+### Missing: XWiki.GuidedTour.TourClass_title_hint=
+### Missing: XWiki.GuidedTour.TourClass_description=
+### Missing: XWiki.GuidedTour.TourClass_description_hint=
+### Missing: XWiki.GuidedTour.TourClass_isActive=
+### Missing: XWiki.GuidedTour.TourClass_isActive_hint=
+### Missing: XWiki.GuidedTour.TaskClass_title=
+### Missing: XWiki.GuidedTour.TaskClass_title_hint=
+### Missing: XWiki.GuidedTour.TaskClass_order=
+### Missing: XWiki.GuidedTour.TaskClass_order_hint=
+### Missing: XWiki.GuidedTour.TaskClass_dependsOn=
+### Missing: XWiki.GuidedTour.TaskClass_dependsOn_hint=
+### Missing: XWiki.GuidedTour.TaskClass_isActive=
+### Missing: XWiki.GuidedTour.TaskClass_isActive_hint=
+
+## Livedata tables
+
+### Missing: guidedtour.tours.livedata.doc.title=
+### Missing: guidedtour.tours.livedata.title=
+### Missing: guidedtour.tours.livedata.isActive=
+### Missing: guidedtour.tours.livedata._actions=
+### Missing: guidedtour.tours.livedata._actions.delete.hint=
+### Missing: guidedtour.tours.livedata._actions.edit.hint=
+### Missing: guidedtour.tours.livedata._actions.view.hint=
+### Missing: guidedtour.tour.tasks.livedata.title=
+### Missing: guidedtour.tour.tasks.livedata.order=
+### Missing: guidedtour.tour.tasks.livedata.steps=
+### Missing: guidedtour.tour.tasks.livedata._actions=
+### Missing: guidedtour.tour.tasks.livedata._actions.delete.hint=
+
+## Sheets
+
+### Missing: guidedtour.tours.sheet.tasks.header=
+### Missing: guidedtour.tours.sheet.tasks.button.add=
+### Missing: guidedtour.tasks.sheet.title.properties=
+### Missing: guidedtour.tasks.sheet.title.steps=
+### Missing: guidedtour.tasks.sheet.steps.delete=
+### Missing: guidedtour.tasks.sheet.steps.button.add=
+### Missing: guidedtour.tasks.sheet.step.notification.inProgress=
+### Missing: guidedtour.tasks.sheet.step.notification.done=
+### Missing: guidedtour.tasks.sheet.step.notification.error=
+### Missing: guidedtour.tasks.sheet.step.title.generic=
+### Missing: guidedtour.tasks.sheet.step.title.sidebar.screenReaderDescription=
+### Missing: guidedtour.tasks.sheet.steps.keyboardHints.edit=
+### Missing: guidedtour.tasks.sheet.steps.keyboardHints=
+### Missing: guidedtour.tasks.sheet.steps.noStepsWarning=
+## Modals
+
+### Missing: guidedtour.modal.task.delete.title=
+### Missing: guidedtour.modal.task.delete.error=
+### Missing: guidedtour.modal.task.delete.done=
+### Missing: guidedtour.modal.task.delete.inProgress=
+### Missing: guidedtour.modal.task.delete.message=
+### Missing: guidedtour.modal.task.delete.standardMessage=
+### Missing: guidedtour.modal.task.close.label=
+### Missing: guidedtour.modal.task.add.title.placeholder=
+### Missing: guidedtour.modal.task.add.title=
+### Missing: guidedtour.modal.task.add.done=
+### Missing: guidedtour.modal.task.add.error=
+### Missing: guidedtour.modal.task.add.inProgress=
+
+## Home page
+
+### Missing: guidedTour.extension.title=
+### Missing: guidedtour.home.howItWorks.title=
+### Missing: guidedtour.home.howItWorks.intro=
+### Missing: guidedtour.home.create.button=
+### Missing: guidedtour.home.create.buttonTitle=
+### Missing: guidedtour.home.manage.button=
+### Missing: guidedtour.home.manage.buttonTitle.rights.true=
+### Missing: guidedtour.home.manage.buttonTitle.rights.false=
+### Missing: guidedtour.home.manage.helper.activeCount=
+### Missing: guidedtour.home.manage.helper.noneWithDisabled=
+### Missing: guidedtour.home.howItWorks.manage.rights.true=
+### Missing: guidedtour.home.howItWorks.manage.rights.false=
+### Missing: guidedtour.home.howItWorks.sample=
+### Missing: guidedtour.home.docs.rights.true=
+### Missing: guidedtour.home.docs.rights.false=
+### Missing: guidedtour.home.docs.linkAria1Label=
+</content>
+</xwikidoc>
